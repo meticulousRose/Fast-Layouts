@@ -1,0 +1,14 @@
+{
+	"geode": "6.1.0",
+	"gd": {
+		"win": "2.2091",
+		"android": "2.2091",
+		"mac": "2.2091",
+		"ios": "2.2091"
+	},
+	"id": "metrose.fast-layouts",
+	"name": "Fast Layouts",
+	"version": "v1.0.0-beta",
+	"developer": "metRose",
+	"description": "layout mode, but my way"
+}
