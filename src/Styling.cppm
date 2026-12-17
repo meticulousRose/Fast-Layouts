@@ -1,0 +1,58 @@
+module;
+
+#include "includes.hpp"
+
+export module Styling;
+
+template <typename Out>
+struct StaticCaster {
+    template <typename In>
+    requires requires(In&& value) { static_cast<Out>(std::forward<In>(value)); }
+    [[nodiscard]] constexpr decltype(auto) operator()(In&& value) const
+    noexcept(noexcept(static_cast<Out>(std::forward<In>(value)))) {
+        return static_cast<Out>(std::forward<In>(value));
+    }
+};
+
+export {
+    template <typename Out>
+    constexpr StaticCaster<Out> as{};
+
+    template <typename Out, typename In>
+    [[nodiscard]] constexpr Out asWeak(In&& source) {
+        return Out{std::forward<In>(source)};
+    }
+
+    template <typename E>
+    requires std::is_enum_v<E>
+    [[nodiscard]] constexpr auto asNum(E e) noexcept {
+        return std::to_underlying(e);
+    }
+
+    template <typename Variant, typename... Handlers>
+    [[nodiscard]] constexpr decltype(auto) match(Variant&& v, Handlers&&... h) {
+        return std::visit(
+            utils::makeVisitor{std::forward<Handlers>(h)...},
+            std::forward<Variant>(v)
+        );
+    }
+
+    template <typename T>
+    requires std::is_function_v<T>
+    using fnPtr = std::add_pointer_t<T>;
+
+    using u8    = uint8_t;
+    using u16   = uint16_t;
+    using u32   = uint32_t;
+    using u64   = uint64_t;
+    using usize = size_t;
+
+    using i8    = int8_t;
+    using i16   = int16_t;
+    using i32   = int32_t;
+    using i64   = int64_t;
+    using isize = std::make_signed_t<size_t>;
+
+    using f32 = float;
+    using f64 = double;
+}
