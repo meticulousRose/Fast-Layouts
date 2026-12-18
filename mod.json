@@ -61,7 +61,12 @@
         "obj-opacity": {
             "type": "float",
             "name": "Object Opacity",
-            "default": 0.6
+            "default": 0.60,
+            "min": 0.01,
+            "max": 1.00,
+            "control": {
+                "arrow-step": 0.05
+            }
         }
     }
 }
