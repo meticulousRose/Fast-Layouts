@@ -29,7 +29,7 @@ class $modify(GameObjectHook, GameObject) {
 
             const auto fields = m_fields.self();
             if(!fields->bypassOpacity)
-                opacity = 255 * 0.6;
+                opacity = 255 * getModSetting<float, "obj-opacity">();
             else {
                 if(!fields->modLock)
                     return;

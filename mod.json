@@ -53,6 +53,15 @@
             "type": "rgb",
             "name": "Middleground 2 Color",
             "default": [0,0,0]
+        },
+        "opacity-title": {
+            "type": "title",
+            "name": "Opacity"
+        },
+        "obj-opacity": {
+            "type": "float",
+            "name": "Object Opacity",
+            "default": 0.6
         }
     }
 }
