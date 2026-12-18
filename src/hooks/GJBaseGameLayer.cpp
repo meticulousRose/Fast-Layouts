@@ -16,7 +16,7 @@ class $modify(GJBaseGameLayer) {
         int colorIDToCopy, bool copyOpacity, EffectGameObject* callerObject,
         int unk1, int unk2) {
 
-        if(!m_isEditor && Manager::get().isEnabled()) {
+        if(Manager::get().isEnabled()) {
             static constexpr std::tuple<
                 ColorSetting<1000, "bg-color">,
                 ColorSetting<1001, "g1-color">,

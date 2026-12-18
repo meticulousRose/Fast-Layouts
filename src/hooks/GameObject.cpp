@@ -5,6 +5,15 @@ import Manager;
 import Boost.Unordered;
 
 class $modify(GameObject) {
+    void setOpacity(unsigned char opacity) {
+        if(Manager::get().isEnabled()) {
+            m_opacityMod  = 1.0;
+            m_opacityMod2 = 1.0;
+            opacity       = 255 * 0.6;
+        }
+        GameObject::setOpacity(opacity);
+    }
+
     void addGlow(std::string p0) {
         static const boost::unordered::unordered_flat_set decoIDs = {
             902, 943, 944, 945, 946, 947, 948, 949, 950, 951, 980, 981, 982,
@@ -13,10 +22,9 @@ class $modify(GameObject) {
             1070, 1071
         };
 
-        GameObject::addGlow(std::move(p0));
+        if(!Manager::get().isEnabled())
+            GameObject::addGlow(std::move(p0));
 
-        if(LevelEditorLayer::get())
-            return;
 
         if(Manager::get().isEnabled()) {
             if(m_objectID != 44 &&
@@ -25,9 +33,6 @@ class $modify(GameObject) {
                     decoIDs.contains(m_objectID)))
                 m_isHide = true;
             else {
-                this->setOpacity(255 * 0.6);
-                m_opacityMod          = 0.6;
-                m_opacityMod2         = 0.6;
                 m_activeMainColorID   = 1004;
                 m_activeDetailColorID = 1004;
                 m_isHide              = false;

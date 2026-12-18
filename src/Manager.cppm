@@ -14,5 +14,7 @@ public:
     }
 
     void setState(const bool in) { state = in; }
-    bool isEnabled() const { return state; }
+    bool isEnabled() const { // level editor no no
+        return state && LevelEditorLayer::get();
+    }
 };
