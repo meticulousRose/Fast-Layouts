@@ -42,4 +42,15 @@ class $modify(GJBaseGameLayer) {
             opacity, copyHSV, colorIDToCopy, copyOpacity, callerObject, unk1,
             unk2);
     }
+
+    void createBackground(int id) {
+        if(Manager::get().isEnabled())
+            return GJBaseGameLayer::createBackground(13);
+        GJBaseGameLayer::createBackground(id);
+    }
+
+    void createMiddleground(int id) {
+        if(!Manager::get().isEnabled())
+            GJBaseGameLayer::createBackground(id);
+    }
 };

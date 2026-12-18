@@ -14,6 +14,12 @@ class $modify(GameObject) {
         GameObject::setOpacity(opacity);
     }
 
+    bool shouldBlendColor(GJSpriteColor* color, bool mainColor) {
+        if(Manager::get().isEnabled())
+            return false;
+        return GameObject::shouldBlendColor(color, mainColor);
+    }
+
     void addGlow(std::string p0) {
         static const boost::unordered::unordered_flat_set decoIDs = {
             902, 943, 944, 945, 946, 947, 948, 949, 950, 951, 980, 981, 982,
@@ -32,17 +38,15 @@ class $modify(GameObject) {
                     decoIDs.contains(m_objectID)))
                 m_isHide = true;
             else {
-                m_activeMainColorID   = 1004;
-                m_activeDetailColorID = 1004;
-                m_isHide              = false;
-                m_isDontFade          = true;
-                m_isDontEnter         = true;
-                m_hasNoGlow           = true;
-                m_detailUsesHSV       = false;
-                m_baseUsesHSV         = false;
-                m_usesAudioScale      = false;
-                m_hasNoParticles      = true;
-                m_hasParticles        = false;
+                m_isHide         = false;
+                m_isDontFade     = true;
+                m_isDontEnter    = true;
+                m_hasNoGlow      = true;
+                m_detailUsesHSV  = false;
+                m_baseUsesHSV    = false;
+                m_usesAudioScale = false;
+                m_hasNoParticles = true;
+                m_hasParticles   = false;
 
                 if(const auto obj = typeinfo_cast<EnhancedGameObject*>(this)) {
                     obj->m_disableRotation          = true;
