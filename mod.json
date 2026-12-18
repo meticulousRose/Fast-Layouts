@@ -11,6 +11,13 @@
     "version": "v1.0.0-beta",
     "developer": "metRose",
     "description": "layout mode, but my way",
+    "links": {
+        "source": "https://github.com/meticulousRose/Fast-Layouts",
+        "homepage": "https://github.com/meticulousRose/Fast-Layouts"
+    },
+    "issues": {
+        "url": "https://github.com/meticulousRose/Fast-Layouts/issues/new"
+    },
     "dependencies": {
         "ninxout.options_api": ">=v1.1.4"
     },
