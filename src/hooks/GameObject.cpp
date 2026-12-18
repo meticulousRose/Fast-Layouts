@@ -111,14 +111,12 @@ class $modify(GameObjectHook, GameObject) {
             GameObjectType::SpiderPortal,
             GameObjectType::RedJumpPad,
             GameObjectType::RedJumpRing,
-            GameObjectType::CustomRing,
             GameObjectType::DashRing,
             GameObjectType::GravityDashRing,
             GameObjectType::SwingPortal,
             GameObjectType::GravityTogglePortal,
             GameObjectType::SpiderOrb,
             GameObjectType::SpiderPad,
-            GameObjectType::TeleportOrb,
         };
 
         return m_objectID == 38 || m_objectID == 749 || m_objectID == 2064 ||
