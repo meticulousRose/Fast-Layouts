@@ -2,18 +2,17 @@
 #include "../includes.hpp"
 
 import Manager;
+import Boost.Unordered;
+
+using namespace boost::unordered;
 
 class $modify(PlayLayer) {
     void addObject(GameObject* obj) {
         if(Manager::get().isEnabled()) {
-            if(const auto color = obj->getMainColor()) {
-                color->m_colorID         = 1004;
-                color->m_usesCustomBlend = false;
-            }
-            if(const auto color = obj->getSecondaryColor()) {
-                color->m_colorID         = 1004;
-                color->m_usesCustomBlend = false;
-            }
+            if(const auto id = obj->m_objectID;
+                (id >= 2903 && id <= 2924) || id == 1612 || id == 32)
+                return; // disable some effects
+
             obj->m_isHide         = false;
             obj->m_isDontFade     = true;
             obj->m_isDontEnter    = true;
@@ -26,13 +25,5 @@ class $modify(PlayLayer) {
         }
 
         PlayLayer::addObject(obj);
-
-        if(obj && m_effectManager)
-            if(const auto sprite = m_effectManager->getColorSprite(1004)) {
-                if(obj->m_mainActionSprite)
-                    obj->m_mainActionSprite = sprite;
-                if(obj->m_detailActionSprite)
-                    obj->m_detailActionSprite = sprite;
-            }
     }
 };

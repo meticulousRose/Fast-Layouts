@@ -1,8 +1,11 @@
 #include <Geode/modify/GameObject.hpp>
 #include "../includes.hpp"
 
+import Styling;
 import Manager;
 import Boost.Unordered;
+
+using namespace boost::unordered;
 
 class $modify(GameObject) {
     void setOpacity(unsigned char opacity) {
@@ -21,7 +24,7 @@ class $modify(GameObject) {
     }
 
     void addGlow(std::string p0) {
-        static const boost::unordered::unordered_flat_set decoIDs = {
+        static const unordered_flat_set decoIDs{
             902, 943, 944, 945, 946, 947, 948, 949, 950, 951, 980, 981, 982,
             983, 984, 985, 986, 987, 988, 1023, 1024, 1025, 1026, 1027, 1028,
             1029, 1030, 1031, 1032, 1063, 1064, 1065, 1066, 1067, 1068, 1069,
@@ -55,5 +58,62 @@ class $modify(GameObject) {
                 }
             }
         }
+    }
+
+    bool shouldKeepColor() {
+        static const unordered_flat_set keepColorObjs{
+            GameObjectType::InverseGravityPortal,
+            GameObjectType::NormalGravityPortal,
+            GameObjectType::ShipPortal,
+            GameObjectType::CubePortal,
+            GameObjectType::YellowJumpPad,
+            GameObjectType::PinkJumpPad,
+            GameObjectType::GravityPad,
+            GameObjectType::YellowJumpRing,
+            GameObjectType::PinkJumpRing,
+            GameObjectType::GravityRing,
+            GameObjectType::InverseMirrorPortal,
+            GameObjectType::NormalMirrorPortal,
+            GameObjectType::BallPortal,
+            GameObjectType::RegularSizePortal,
+            GameObjectType::MiniSizePortal,
+            GameObjectType::UfoPortal,
+            GameObjectType::Modifier,
+            GameObjectType::DualPortal,
+            GameObjectType::SoloPortal,
+            GameObjectType::WavePortal,
+            GameObjectType::RobotPortal,
+            GameObjectType::TeleportPortal,
+            GameObjectType::GreenRing,
+            GameObjectType::DropRing,
+            GameObjectType::SpiderPortal,
+            GameObjectType::RedJumpPad,
+            GameObjectType::RedJumpRing,
+            GameObjectType::CustomRing,
+            GameObjectType::DashRing,
+            GameObjectType::GravityDashRing,
+            GameObjectType::SwingPortal,
+            GameObjectType::GravityTogglePortal,
+            GameObjectType::SpiderOrb,
+            GameObjectType::SpiderPad,
+            GameObjectType::TeleportOrb,
+        };
+
+        return m_objectID == 38 || m_objectID == 749 || m_objectID == 2064 ||
+            keepColorObjs.contains(m_objectType);
+    }
+
+    void setObjectColor(const ccColor3B& color) {
+        if(Manager::get().isEnabled() && !shouldKeepColor())
+            return GameObject::setObjectColor(
+                getModSetting<ccColor3B, "obj-color">());
+        GameObject::setObjectColor(color);
+    }
+
+    void setChildColor(const ccColor3B& color) {
+        if(Manager::get().isEnabled() && !shouldKeepColor())
+            return GameObject::setChildColor(
+                getModSetting<ccColor3B, "obj-color">());
+        GameObject::setChildColor(color);
     }
 };
