@@ -15,6 +15,7 @@ public:
 
     void setState(const bool in) { state = in; }
     bool isEnabled() const { // level editor no no
-        return state && LevelEditorLayer::get();
+        const auto gjbgl = GJBaseGameLayer::get();
+        return state && gjbgl && !gjbgl->m_isEditor;
     }
 };

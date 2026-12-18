@@ -25,7 +25,6 @@ class $modify(GameObject) {
         if(!Manager::get().isEnabled())
             GameObject::addGlow(std::move(p0));
 
-
         if(Manager::get().isEnabled()) {
             if(m_objectID != 44 &&
                 (m_isNoTouch || m_objectType == GameObjectType::Decoration ||
