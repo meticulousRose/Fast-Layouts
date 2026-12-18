@@ -10,7 +10,8 @@ class $modify(PlayLayer) {
     void addObject(GameObject* obj) {
         if(Manager::get().isEnabled()) {
             if(const auto id = obj->m_objectID; (id >= 2903 && id <= 2924) ||
-                id == 1612 || id == 32 || id == 1818 || id == 899)
+                (id >= 15 && id <= 17) || id == 1612 || id == 32 ||
+                id == 1818 || id == 899 || id == 3608)
                 return; // disable some effects
 
             obj->m_isHide         = false;
@@ -26,7 +27,7 @@ class $modify(PlayLayer) {
 
         PlayLayer::addObject(obj);
 
-        if(m_effectManager)
+        if(m_effectManager && Manager::get().isEnabled())
             if(const auto sprite = m_effectManager->getColorSprite(1004))
                 switch(obj->m_objectID) {
                     case 918:
@@ -39,6 +40,10 @@ class $modify(PlayLayer) {
                             obj->m_mainActionSprite = sprite;
                         if(obj->m_detailActionSprite)
                             obj->m_detailActionSprite = sprite;
+                        break;
+                    default:
+                        obj->m_activeMainColorID   = -1;
+                        obj->m_activeDetailColorID = -1;
                         break;
                 }
     }
