@@ -26,6 +26,21 @@ else()
     message(STATUS "Found Geode: $ENV{GEODE_SDK}")
 endif()
 
+# actual larp, will make a pr later to fix this
+set(GEODE_FIELD "$ENV{GEODE_SDK}/loader/include/Geode/modify/Field.hpp")
+if(EXISTS "${GEODE_FIELD}")
+    file(READ "${GEODE_FIELD}" FIELD_CONTENT)
+    if(NOT FIELD_CONTENT MATCHES "std::in_place_type")
+        string(REPLACE
+            "&FieldIntermediate::fieldDestructor"
+            "geode::Function<void(void*)>(std::in_place_type<void(*)(void*)>, &FieldIntermediate::fieldDestructor)"
+            FIELD_CONTENT
+            "${FIELD_CONTENT}"
+        )
+        file(WRITE "${GEODE_FIELD}" "${FIELD_CONTENT}")
+    endif()
+endif()
+
 add_subdirectory($ENV{GEODE_SDK} ${CMAKE_CURRENT_BINARY_DIR}/geode)
 
 setup_geode_mod(${PROJECT_NAME})
