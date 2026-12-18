@@ -13,5 +13,46 @@
     "description": "layout mode, but my way",
     "dependencies": {
         "ninxout.options_api": ">=v1.1.4"
+    },
+    "settings": {
+        "color-title": {
+            "type": "title",
+            "name": "Colors"
+        },
+        "obj-color": {
+            "type": "rgb",
+            "name": "Object Color",
+            "default": [1,1,1]
+        },
+        "bg-color": {
+            "type": "rgb",
+            "name": "Background Color",
+            "default": [85,160,255]
+        },
+        "g1-color": {
+            "type": "rgb",
+            "name": "Ground 1 Color",
+            "default": [0,0,0]
+        },
+        "g2-color": {
+            "type": "rgb",
+            "name": "Ground 2 Color",
+            "default": [0,0,0]
+        },
+        "line-color": {
+            "type": "rgb",
+            "name": "Line Color",
+            "default": [0,0,0]
+        },
+        "mg1-color": {
+            "type": "rgb",
+            "name": "Middleground 1 Color",
+            "default": [0,0,0]
+        },
+        "mg2-color": {
+            "type": "rgb",
+            "name": "Middleground 2 Color",
+            "default": [0,0,0]
+        }
     }
 }

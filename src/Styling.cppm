@@ -7,9 +7,10 @@ export module Styling;
 template <typename Out>
 struct StaticCaster {
     template <typename In>
-    requires requires(In&& value) { static_cast<Out>(std::forward<In>(value)); }
+        requires requires(
+            In&& value) { static_cast<Out>(std::forward<In>(value)); }
     [[nodiscard]] constexpr decltype(auto) operator()(In&& value) const
-    noexcept(noexcept(static_cast<Out>(std::forward<In>(value)))) {
+        noexcept(noexcept(static_cast<Out>(std::forward<In>(value)))) {
         return static_cast<Out>(std::forward<In>(value));
     }
 };
@@ -24,21 +25,30 @@ export {
     }
 
     template <typename E>
-    requires std::is_enum_v<E>
+        requires std::is_enum_v<E>
     [[nodiscard]] constexpr auto asNum(E e) noexcept {
         return std::to_underlying(e);
     }
 
     template <typename Variant, typename... Handlers>
     [[nodiscard]] constexpr decltype(auto) match(Variant&& v, Handlers&&... h) {
-        return std::visit(
-            utils::makeVisitor{std::forward<Handlers>(h)...},
-            std::forward<Variant>(v)
-        );
+        return std::visit(utils::makeVisitor{std::forward<Handlers>(h)...},
+            std::forward<Variant>(v));
+    }
+
+    template <typename T, string::ConstexprString S>
+    const T& getModSetting() {
+        static T value = [] {
+            constexpr std::string_view keyView(S.data(), S.size());
+            listenForSettingChanges<T>(std::string(keyView),
+                [](T newValue) { value = std::move(newValue); });
+            return Mod::get()->getSettingValue<T>(keyView);
+        }();
+        return value;
     }
 
     template <typename T>
-    requires std::is_function_v<T>
+        requires std::is_function_v<T>
     using fnPtr = std::add_pointer_t<T>;
 
     using u8    = uint8_t;

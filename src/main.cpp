@@ -1,8 +1,24 @@
+#include <Geode/modify/GJGameLevel.hpp>
+#include <Geode/modify/PlayLayer.hpp>
 #include "includes.hpp"
 
 import Styling;
 import OptionsAPI;
-import FLGameLevel;
+import Manager;
+
+class $modify(FLGameLevel, GJGameLevel) {
+    struct Fields {
+        bool m_layoutMode;
+    };
+};
+
+class $modify(PlayLayer) {
+    bool init(GJGameLevel* level, bool dontCreateObjects) {
+        Manager::get().setState(
+            as<FLGameLevel*>(level)->m_fields->m_layoutMode);
+        return PlayLayer::init(level, dontCreateObjects);
+    }
+};
 
 $on_mod(Loaded) {
     OptionsAPI::addPreLevelSetting<bool>(
