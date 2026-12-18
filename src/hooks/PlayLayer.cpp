@@ -25,6 +25,17 @@ class $modify(PlayLayer) {
         }
 
         PlayLayer::addObject(obj);
+
+        if(m_effectManager &&
+            (obj->m_objectID == 918 || obj->m_objectID == 919 ||
+                obj->m_objectID == 1584 || obj->m_objectID == 1327 ||
+                obj->m_objectID == 1328 || obj->m_objectID == 2012))
+            if(const auto sprite = m_effectManager->getColorSprite(1004)) {
+                if(obj->m_mainActionSprite)
+                    obj->m_mainActionSprite = sprite;
+                if(obj->m_detailActionSprite)
+                    obj->m_detailActionSprite = sprite;
+            }
     }
 
     void setupHasCompleted() {

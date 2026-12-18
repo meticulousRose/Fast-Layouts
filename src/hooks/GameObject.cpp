@@ -45,10 +45,8 @@ class $modify(GameObjectHook, GameObject) {
     }
 
     void addGlow(std::string p0) {
-        if(!Manager::get().isEnabled()) {
-            GameObject::addGlow(std::move(p0));
-            return;
-        }
+        if(!Manager::get().isEnabled())
+            return GameObject::addGlow(std::move(p0));
 
         static const unordered_flat_set decoIDs{
             902, 943, 944, 945, 946, 947, 948, 949, 950, 951, 980, 981, 982,
