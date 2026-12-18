@@ -9,8 +9,8 @@ using namespace boost::unordered;
 class $modify(PlayLayer) {
     void addObject(GameObject* obj) {
         if(Manager::get().isEnabled()) {
-            if(const auto id = obj->m_objectID;
-                (id >= 2903 && id <= 2924) || id == 1612 || id == 32)
+            if(const auto id = obj->m_objectID; (id >= 2903 && id <= 2924) ||
+                id == 1612 || id == 32 || id == 1818)
                 return; // disable some effects
 
             obj->m_isHide         = false;
@@ -25,5 +25,12 @@ class $modify(PlayLayer) {
         }
 
         PlayLayer::addObject(obj);
+    }
+
+    void setupHasCompleted() {
+        PlayLayer::setupHasCompleted();
+
+        if(Manager::get().isEnabled())
+            this->toggleBGEffectVisibility(false);
     }
 };
