@@ -7,12 +7,33 @@ import Boost.Unordered;
 
 using namespace boost::unordered;
 
-class $modify(GameObject) {
+static GameObject* getObjectByUniqueID(GJBaseGameLayer* gjbgl, int uniqueID) {
+    if(!gjbgl || !gjbgl->m_objects)
+        return nullptr;
+    for(auto* obj : geode::cocos::CCArrayExt<GameObject*>(gjbgl->m_objects))
+        if(obj && obj->m_uniqueID == uniqueID)
+            return obj;
+    return nullptr;
+}
+
+class $modify(GameObjectHook, GameObject) {
+    struct Fields {
+        bool bypassOpacity{};
+        bool modLock{};
+    };
+
     void setOpacity(unsigned char opacity) {
         if(Manager::get().isEnabled()) {
             m_opacityMod  = 1.0;
             m_opacityMod2 = 1.0;
-            opacity       = 255 * 0.6;
+
+            const auto fields = m_fields.self();
+            if(!fields->bypassOpacity)
+                opacity = 255 * 0.6;
+            else {
+                if(!fields->modLock)
+                    return;
+            }
         }
         GameObject::setOpacity(opacity);
     }
@@ -24,6 +45,11 @@ class $modify(GameObject) {
     }
 
     void addGlow(std::string p0) {
+        if(!Manager::get().isEnabled()) {
+            GameObject::addGlow(std::move(p0));
+            return;
+        }
+
         static const unordered_flat_set decoIDs{
             902, 943, 944, 945, 946, 947, 948, 949, 950, 951, 980, 981, 982,
             983, 984, 985, 986, 987, 988, 1023, 1024, 1025, 1026, 1027, 1028,
@@ -31,32 +57,30 @@ class $modify(GameObject) {
             1070, 1071
         };
 
-        if(!Manager::get().isEnabled())
-            GameObject::addGlow(std::move(p0));
+        const bool isDecoration = m_isNoTouch ||
+            m_objectType == GameObjectType::Decoration ||
+            (m_objectID >= 506 && m_objectID <= 640) ||
+            decoIDs.contains(m_objectID);
 
-        if(Manager::get().isEnabled()) {
-            if(m_objectID != 44 &&
-                (m_isNoTouch || m_objectType == GameObjectType::Decoration ||
-                    (m_objectID >= 506 && m_objectID <= 640) ||
-                    decoIDs.contains(m_objectID)))
-                m_isHide = true;
-            else {
-                m_isHide         = false;
-                m_isDontFade     = true;
-                m_isDontEnter    = true;
-                m_hasNoGlow      = true;
-                m_detailUsesHSV  = false;
-                m_baseUsesHSV    = false;
-                m_usesAudioScale = false;
-                m_hasNoParticles = true;
-                m_hasParticles   = false;
+        if(m_objectID != 44 && isDecoration) {
+            m_isHide = true;
+            return;
+        }
 
-                if(const auto obj = typeinfo_cast<EnhancedGameObject*>(this)) {
-                    obj->m_disableRotation          = true;
-                    obj->m_singleFrame              = 1;
-                    obj->m_animationRandomizedStart = false;
-                }
-            }
+        m_isHide         = false;
+        m_isDontFade     = true;
+        m_isDontEnter    = true;
+        m_hasNoGlow      = true;
+        m_detailUsesHSV  = false;
+        m_baseUsesHSV    = false;
+        m_usesAudioScale = false;
+        m_hasNoParticles = true;
+        m_hasParticles   = false;
+
+        if(const auto obj = typeinfo_cast<EnhancedGameObject*>(this)) {
+            obj->m_disableRotation          = true;
+            obj->m_singleFrame              = 1;
+            obj->m_animationRandomizedStart = false;
         }
     }
 
@@ -104,10 +128,23 @@ class $modify(GameObject) {
     }
 
     void setObjectColor(const ccColor3B& color) {
-        if(Manager::get().isEnabled() && !shouldKeepColor())
-            return GameObject::setObjectColor(
-                getModSetting<ccColor3B, "obj-color">());
-        GameObject::setObjectColor(color);
+        if(!Manager::get().isEnabled())
+            return GameObject::setObjectColor(color);
+
+        if(m_objectID == 38)
+            if(const auto parent = as<GameObjectHook*>(
+                   getObjectByUniqueID(GJBaseGameLayer::get(), m_uniqueID - 1));
+                parent->m_isNoTouch) {
+                m_fields->bypassOpacity = true;
+                m_fields->modLock       = true;
+                this->setOpacity(1);
+                m_fields->modLock = false;
+            }
+
+        const auto finalColor =
+            shouldKeepColor() ? color : getModSetting<ccColor3B, "obj-color">();
+
+        GameObject::setObjectColor(finalColor);
     }
 
     void setChildColor(const ccColor3B& color) {
