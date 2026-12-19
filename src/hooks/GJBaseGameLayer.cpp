@@ -16,23 +16,16 @@ class $modify(GJBaseGameLayer) {
             unk2);
     }
 
-    void createBackground(int background) {
-        if(Manager::get().isEnabled())
-            return GJBaseGameLayer::createBackground(
-                getModSetting<i64, "level-bg">());
-        GJBaseGameLayer::createBackground(background);
-    }
-
-    void createMiddleground(int id) {
-        if(!Manager::get().isEnabled())
-            GJBaseGameLayer::createMiddleground(id);
-    }
-
-    void createGroundLayer(int ground, int line) {
-        if(Manager::get().isEnabled()) {
-            ground = getModSetting<i64, "level-g">();
-            line   = getModSetting<i64, "level-line">();
+    void loadLevelSettings() {
+        if(m_levelSettings && Manager::get().isEnabled()) {
+            m_levelSettings->m_backgroundIndex =
+                getModSetting<i64, "level-bg">();
+            m_levelSettings->m_groundIndex =
+                getModSetting<i64, "level-g">();
+            m_levelSettings->m_groundLineIndex =
+                getModSetting<i64, "level-line">();
+            m_levelSettings->m_middleGroundIndex = 0;
         }
-        GJBaseGameLayer::createGroundLayer(ground, line);
+        GJBaseGameLayer::loadLevelSettings();
     }
 };
