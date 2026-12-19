@@ -22,6 +22,9 @@
     "dependencies": {
         "ninxout.options_api": ">=v1.1.4"
     },
+    "api": {
+        "include": [ "include/API.hpp" ]
+    },
     "tags": ["gameplay", "offline", "utility", "cheat"],
     "settings": {
         "color-title": {
