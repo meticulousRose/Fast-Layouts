@@ -32,7 +32,7 @@ export {
 
     template <typename Variant, typename... Handlers>
     [[nodiscard]] constexpr decltype(auto) match(Variant&& v, Handlers&&... h) {
-        return std::visit(utils::makeVisitor{std::forward<Handlers>(h)...},
+        return std::visit(makeVisitor{std::forward<Handlers>(h)...},
             std::forward<Variant>(v));
     }
 
