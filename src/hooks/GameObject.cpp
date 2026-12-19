@@ -74,7 +74,8 @@ class $modify(GameObjectHook, GameObject) {
         m_hasNoParticles = true;
         m_hasParticles   = false;
 
-        if(m_classType != GameObjectClassType::Game) {
+        if(m_classType != GameObjectClassType::Game &&
+            m_classType != GameObjectClassType::Smart) {
             const auto obj         = typeinfo_cast<EnhancedGameObject*>(this);
             obj->m_disableRotation = true;
             obj->m_singleFrame     = 1;
@@ -125,7 +126,7 @@ class $modify(GameObjectHook, GameObject) {
     }
 
     void setObjectColor(const ccColor3B& color) {
-        if(!Manager::get().isEnabled())
+        if(!Manager::get().isEnabled() || m_objectID == 44)
             return GameObject::setObjectColor(color);
 
         if(m_objectID == 38)
