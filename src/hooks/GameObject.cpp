@@ -74,7 +74,7 @@ class $modify(GameObjectHook, GameObject) {
         m_hasNoParticles = true;
         m_hasParticles   = false;
 
-        if(m_classType == GameObjectClassType::Enhanced) {
+        if(m_classType != GameObjectClassType::Game) {
             const auto obj         = typeinfo_cast<EnhancedGameObject*>(this);
             obj->m_disableRotation = true;
             obj->m_singleFrame     = 1;
@@ -111,6 +111,7 @@ class $modify(GameObjectHook, GameObject) {
             GameObjectType::SpiderPortal,
             GameObjectType::RedJumpPad,
             GameObjectType::RedJumpRing,
+            GameObjectType::CustomRing,
             GameObjectType::DashRing,
             GameObjectType::GravityDashRing,
             GameObjectType::SwingPortal,
