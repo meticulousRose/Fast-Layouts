@@ -11,7 +11,7 @@ class $modify(PlayLayer) {
         if(Manager::get().isEnabled()) {
             if(const auto id = obj->m_objectID; (id >= 2903 && id <= 2924) ||
                 (id >= 15 && id <= 17) || id == 1612 || id == 32 ||
-                id == 1818 || id == 899 || id == 3608)
+                id == 1818 || id == 899 || id == 3608 || id == 1520)
                 return; // disable some effects
 
             obj->m_isHide         = false;
