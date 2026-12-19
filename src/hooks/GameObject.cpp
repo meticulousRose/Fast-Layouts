@@ -1,7 +1,6 @@
 #include <Geode/modify/GameObject.hpp>
 #include "../includes.hpp"
 
-import Styling;
 import Manager;
 import Boost.Unordered;
 
@@ -75,9 +74,10 @@ class $modify(GameObjectHook, GameObject) {
         m_hasNoParticles = true;
         m_hasParticles   = false;
 
-        if(const auto obj = typeinfo_cast<EnhancedGameObject*>(this)) {
-            obj->m_disableRotation          = true;
-            obj->m_singleFrame              = 1;
+        if(m_classType == GameObjectClassType::Enhanced) {
+            const auto obj         = typeinfo_cast<EnhancedGameObject*>(this);
+            obj->m_disableRotation = true;
+            obj->m_singleFrame     = 1;
             obj->m_animationRandomizedStart = false;
         }
     }
@@ -139,6 +139,7 @@ class $modify(GameObjectHook, GameObject) {
 
         const auto finalColor =
             shouldKeepColor() ? color : getModSetting<ccColor3B, "obj-color">();
+
 
         GameObject::setObjectColor(finalColor);
     }

@@ -14,6 +14,8 @@ class $modify(PlayLayer) {
                 id == 1818 || id == 899 || id == 3608 || id == 1520)
                 return; // disable some effects
 
+            obj->m_activeMainColorID   = -1;
+            obj->m_activeDetailColorID = -1;
             obj->m_isHide         = false;
             obj->m_isDontFade     = true;
             obj->m_isDontEnter    = true;
@@ -26,26 +28,6 @@ class $modify(PlayLayer) {
         }
 
         PlayLayer::addObject(obj);
-
-        if(m_effectManager && Manager::get().isEnabled())
-            if(const auto sprite = m_effectManager->getColorSprite(1004))
-                switch(obj->m_objectID) {
-                    case 918:
-                    case 919:
-                    case 1327:
-                    case 1328:
-                    case 1584:
-                    case 2012:
-                        if(obj->m_mainActionSprite)
-                            obj->m_mainActionSprite = sprite;
-                        if(obj->m_detailActionSprite)
-                            obj->m_detailActionSprite = sprite;
-                        break;
-                    default:
-                        obj->m_activeMainColorID   = -1;
-                        obj->m_activeDetailColorID = -1;
-                        break;
-                }
     }
 
     void setupHasCompleted() {

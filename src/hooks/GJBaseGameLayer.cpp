@@ -1,7 +1,6 @@
 #include <Geode/modify/GJBaseGameLayer.hpp>
 #include "../includes.hpp"
 
-import Styling;
 import Manager;
 
 class $modify(GJBaseGameLayer) {
