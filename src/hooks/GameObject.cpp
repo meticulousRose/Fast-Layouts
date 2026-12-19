@@ -119,6 +119,7 @@ class $modify(GameObjectHook, GameObject) {
             GameObjectType::GravityTogglePortal,
             GameObjectType::SpiderOrb,
             GameObjectType::SpiderPad,
+            GameObjectType::TeleportOrb
         };
 
         return m_objectID == 38 || m_objectID == 749 || m_objectID == 2064 ||
