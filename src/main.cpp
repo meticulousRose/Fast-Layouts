@@ -2,7 +2,6 @@
 #include <Geode/modify/PlayLayer.hpp>
 #include "includes.hpp"
 
-import Styling;
 import OptionsAPI;
 import Manager;
 

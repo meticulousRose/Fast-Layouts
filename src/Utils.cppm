@@ -2,7 +2,7 @@ module;
 
 #include "includes.hpp"
 
-export module Styling;
+export module Utils;
 
 template <typename Out>
 struct StaticCaster {

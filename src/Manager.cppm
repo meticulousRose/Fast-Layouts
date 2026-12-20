@@ -4,7 +4,7 @@ module;
 
 export module Manager;
 
-export import Styling; // im lazy
+export import Utils; // im lazy
 
 export class Manager {
     bool state{};
