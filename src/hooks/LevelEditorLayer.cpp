@@ -16,7 +16,6 @@ class $modify(LevelEditorLayer) {
                     reinterpret_cast<GameObject**>(m_objects->data->arr),
                     count);
 
-                objects.reserve(count / 4);
                 for(GameObject* obj : arr)
                     if(obj && obj->getOpacity() != 255)
                         objects.push_back(obj);

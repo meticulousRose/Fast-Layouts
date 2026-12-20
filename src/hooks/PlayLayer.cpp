@@ -4,9 +4,9 @@
 import Manager;
 
 class $modify(PlayLayer) {
-    template <int ID, string::ConstexprString Key>
+    template <i32 ID, string::ConstexprString Key>
     struct ColorSetting {
-        static constexpr int id   = ID;
+        static constexpr i32 id   = ID;
         static constexpr auto key = Key;
     };
 
@@ -60,14 +60,13 @@ class $modify(PlayLayer) {
                 ColorSetting<1009, "g2-color">>
                 colorPairs;
             // clang-format on
-
             std::apply(
-                [&]<typename... Pairs>(const Pairs&...) {
-                    auto applyColor = [&]<typename Pair>() {
+                [this]<typename... Pairs>(const Pairs&...) {
+                    auto applyColor = [this]<typename Pair>() {
                         if(ColorAction* action =
                                 m_effectManager->getColorAction(Pair::id))
-                            action->m_color =
-                                getModSetting<ccColor3B, Pair::key>();
+                        action->m_color =
+                            getModSetting<ccColor3B, Pair::key>();
                     };
 
                     (applyColor.template operator()<Pairs>(), ...);

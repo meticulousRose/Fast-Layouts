@@ -3,12 +3,22 @@
 
 import Manager;
 
-static GameObject* getObjectByUniqueID(GJBaseGameLayer* gjbgl, int uniqueID) {
-    if(!gjbgl || !gjbgl->m_objects)
+static GameObject* getObjectByUniqueID(
+    const GJBaseGameLayer* gjbgl, i32 uniqueID) noexcept {
+    if(!gjbgl || !gjbgl->m_objects || !gjbgl->m_objects->data)
         return nullptr;
-    for(auto* obj : CCArrayExt<GameObject*>(gjbgl->m_objects))
-        if(obj && obj->m_uniqueID == uniqueID)
-            return obj;
+
+    const auto* arr = gjbgl->m_objects->data;
+    const std::span objects{
+        reinterpret_cast<GameObject**>(arr->arr), (arr->num)
+    };
+
+    const auto it = std::ranges::lower_bound(
+        objects, uniqueID, {}, &GameObject::m_uniqueID);
+
+    if(it != objects.end() && (*it)->m_uniqueID == uniqueID)
+        return *it;
+
     return nullptr;
 }
 
@@ -128,7 +138,7 @@ class $modify(GameObjectHook, GameObject) {
                 parent->m_isNoTouch) {
                 m_fields->bypassOpacity = true;
                 m_fields->modLock       = true;
-                this->setOpacity(1);
+                this->setOpacity(0);
                 m_fields->modLock = false;
             }
 
