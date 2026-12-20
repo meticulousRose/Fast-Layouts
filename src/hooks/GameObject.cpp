@@ -2,9 +2,6 @@
 #include "../includes.hpp"
 
 import Manager;
-import Boost.Unordered;
-
-using namespace boost::unordered;
 
 static GameObject* getObjectByUniqueID(GJBaseGameLayer* gjbgl, int uniqueID) {
     if(!gjbgl || !gjbgl->m_objects)
@@ -34,12 +31,14 @@ class $modify(GameObjectHook, GameObject) {
                     return;
             }
         }
+
         GameObject::setOpacity(opacity);
     }
 
     bool shouldBlendColor(GJSpriteColor* color, bool mainColor) {
         if(Manager::get().isEnabled())
             return false;
+
         return GameObject::shouldBlendColor(color, mainColor);
     }
 
@@ -47,19 +46,31 @@ class $modify(GameObjectHook, GameObject) {
         if(!Manager::get().isEnabled())
             return GameObject::addGlow(std::move(p0));
 
-        static const unordered_flat_set decoIDs{
-            902, 943, 944, 945, 946, 947, 948, 949, 950, 951, 980, 981, 982,
-            983, 984, 985, 986, 987, 988, 1023, 1024, 1025, 1026, 1027, 1028,
-            1029, 1030, 1031, 1032, 1063, 1064, 1065, 1066, 1067, 1068, 1069,
-            1070, 1071
+        auto isDecoration = [this] {
+            if(m_objectID == 44)
+                return false;
+            if(m_isNoTouch || m_objectType == GameObjectType::Decoration)
+                return true;
+
+            // clang-format off
+            static constexpr std::array decoRanges{
+                std::pair{506, 640},
+                std::pair{902, 902},
+                std::pair{943, 951},
+                std::pair{980, 988},
+                std::pair{1023, 1032},
+                std::pair{1063, 1071}
+            };
+            // clang-format on
+
+            return std::ranges::any_of(
+                decoRanges, [id = m_objectID](auto range) {
+                    auto [min, max] = range;
+                    return id >= min && id <= max;
+                });
         };
 
-        const bool isDecoration = m_isNoTouch ||
-            m_objectType == GameObjectType::Decoration ||
-            (m_objectID >= 506 && m_objectID <= 640) ||
-            decoIDs.contains(m_objectID);
-
-        if(m_objectID != 44 && isDecoration) {
+        if(isDecoration()) {
             m_isHide = true;
             return;
         }
@@ -75,19 +86,20 @@ class $modify(GameObjectHook, GameObject) {
         m_hasParticles   = false;
 
         if(m_classType != GameObjectClassType::Game &&
-            m_classType != GameObjectClassType::Smart) {
-            const auto obj         = typeinfo_cast<EnhancedGameObject*>(this);
-            obj->m_disableRotation = true;
-            obj->m_singleFrame     = 1;
-            obj->m_animationRandomizedStart = false;
-        }
+            m_classType != GameObjectClassType::Smart)
+            if(auto* obj = typeinfo_cast<EnhancedGameObject*>(this)) {
+                obj->m_disableRotation          = true;
+                obj->m_singleFrame              = 1;
+                obj->m_animationRandomizedStart = false;
+            }
     }
 
     bool shouldKeepColor() const {
         static constexpr std::array keepIDs{38, 749, 2064};
-        if (std::ranges::contains(keepIDs, m_objectID))
+        if(std::ranges::contains(keepIDs, m_objectID))
             return true;
 
+        // clang-format off
         static constexpr std::array changeColorTypes{
             GameObjectType::Solid,
             GameObjectType::Hazard,
@@ -101,6 +113,7 @@ class $modify(GameObjectHook, GameObject) {
             GameObjectType::EnterEffectObject,
             GameObjectType::AnimatedHazard
         };
+        // clang-format on
 
         return !std::ranges::contains(changeColorTypes, m_objectType);
     }
@@ -122,7 +135,6 @@ class $modify(GameObjectHook, GameObject) {
         const auto finalColor =
             shouldKeepColor() ? color : getModSetting<ccColor3B, "obj-color">();
 
-
         GameObject::setObjectColor(finalColor);
     }
 
@@ -130,6 +142,7 @@ class $modify(GameObjectHook, GameObject) {
         if(Manager::get().isEnabled() && !shouldKeepColor())
             return GameObject::setChildColor(
                 getModSetting<ccColor3B, "obj-color">());
+
         GameObject::setChildColor(color);
     }
 };

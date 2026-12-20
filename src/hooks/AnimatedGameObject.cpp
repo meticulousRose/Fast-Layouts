@@ -8,6 +8,7 @@ class $modify(AnimatedGameObject) {
         if(Manager::get().isEnabled())
             return AnimatedGameObject::setObjectColor(
                 getModSetting<ccColor3B, "obj-color">());
+
         AnimatedGameObject::setObjectColor(color);
     }
 
@@ -15,6 +16,7 @@ class $modify(AnimatedGameObject) {
         if(Manager::get().isEnabled())
             return AnimatedGameObject::setChildColor(
                 getModSetting<ccColor3B, "obj-color">());
+
         AnimatedGameObject::setChildColor(color);
     }
 };

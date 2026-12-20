@@ -20,12 +20,12 @@ class $modify(GJBaseGameLayer) {
         if(m_levelSettings && Manager::get().isEnabled()) {
             m_levelSettings->m_backgroundIndex =
                 getModSetting<i64, "level-bg">();
-            m_levelSettings->m_groundIndex =
-                getModSetting<i64, "level-g">();
+            m_levelSettings->m_groundIndex = getModSetting<i64, "level-g">();
             m_levelSettings->m_groundLineIndex =
                 getModSetting<i64, "level-line">();
             m_levelSettings->m_middleGroundIndex = 0;
         }
+
         GJBaseGameLayer::loadLevelSettings();
     }
 };

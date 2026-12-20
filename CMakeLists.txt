@@ -51,12 +51,3 @@ target_include_directories(${PROJECT_NAME}
     ${CMAKE_CURRENT_SOURCE_DIR}/external
     ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
-
-include(cmake/FetchBoostContent.cmake)
-FetchBoostContent_Declare(
-        boost_unordered
-        GIT_REPOSITORY https://github.com/boostorg/unordered
-        GIT_TAG        boost-1.93.0
-)
-FetchBoostContent_MakeAvailable(boost_unordered)
-target_link_libraries(${PROJECT_NAME} boost_unordered)

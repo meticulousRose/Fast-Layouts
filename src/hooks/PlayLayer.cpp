@@ -2,9 +2,6 @@
 #include "../includes.hpp"
 
 import Manager;
-import Boost.Unordered;
-
-using namespace boost::unordered;
 
 class $modify(PlayLayer) {
     template <int ID, string::ConstexprString Key>
@@ -15,9 +12,16 @@ class $modify(PlayLayer) {
 
     void addObject(GameObject* obj) {
         if(Manager::get().isEnabled()) {
-            if(const auto id = obj->m_objectID; (id >= 2903 && id <= 2924) ||
-                (id >= 15 && id <= 17) || id == 1612 || id == 32 ||
-                id == 1818 || id == 3608 || id == 1520 || id == 3010)
+            auto shouldDelete = [](i32 id) {
+                if((id >= 2903 && id <= 2924) || (id >= 15 && id <= 17))
+                    return true;
+                static constexpr std::array IDs{
+                    32, 1520, 1612, 1818, 3010, 3608
+                };
+                return std::ranges::contains(IDs, id);
+            };
+
+            if(shouldDelete(obj->m_objectID))
                 return; // disable some effects
 
             obj->m_activeMainColorID   = -1;
@@ -47,6 +51,7 @@ class $modify(PlayLayer) {
         PlayLayer::updateVisibility(dt);
 
         if(Manager::get().isEnabled()) {
+            // clang-format off
             static constexpr std::tuple<
                 ColorSetting<1000, "bg-color">,
                 ColorSetting<1001, "g1-color">,
@@ -54,6 +59,7 @@ class $modify(PlayLayer) {
                 ColorSetting<1004, "obj-color">,
                 ColorSetting<1009, "g2-color">>
                 colorPairs;
+            // clang-format on
 
             std::apply(
                 [&]<typename... Pairs>(const Pairs&...) {
