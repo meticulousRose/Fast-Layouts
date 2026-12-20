@@ -83,47 +83,26 @@ class $modify(GameObjectHook, GameObject) {
         }
     }
 
-    bool shouldKeepColor() {
-        static const unordered_flat_set keepColorObjs{
-            GameObjectType::InverseGravityPortal,
-            GameObjectType::NormalGravityPortal,
-            GameObjectType::ShipPortal,
-            GameObjectType::CubePortal,
-            GameObjectType::YellowJumpPad,
-            GameObjectType::PinkJumpPad,
-            GameObjectType::GravityPad,
-            GameObjectType::YellowJumpRing,
-            GameObjectType::PinkJumpRing,
-            GameObjectType::GravityRing,
-            GameObjectType::InverseMirrorPortal,
-            GameObjectType::NormalMirrorPortal,
-            GameObjectType::BallPortal,
-            GameObjectType::RegularSizePortal,
-            GameObjectType::MiniSizePortal,
-            GameObjectType::UfoPortal,
-            GameObjectType::Modifier,
-            GameObjectType::DualPortal,
-            GameObjectType::SoloPortal,
-            GameObjectType::WavePortal,
-            GameObjectType::RobotPortal,
-            GameObjectType::TeleportPortal,
-            GameObjectType::GreenRing,
-            GameObjectType::DropRing,
-            GameObjectType::SpiderPortal,
-            GameObjectType::RedJumpPad,
-            GameObjectType::RedJumpRing,
-            GameObjectType::CustomRing,
-            GameObjectType::DashRing,
-            GameObjectType::GravityDashRing,
-            GameObjectType::SwingPortal,
-            GameObjectType::GravityTogglePortal,
-            GameObjectType::SpiderOrb,
-            GameObjectType::SpiderPad,
-            GameObjectType::TeleportOrb
+    bool shouldKeepColor() const {
+        static constexpr std::array keepIDs{38, 749, 2064};
+        if (std::ranges::contains(keepIDs, m_objectID))
+            return true;
+
+        static constexpr std::array changeColorTypes{
+            GameObjectType::Solid,
+            GameObjectType::Hazard,
+            GameObjectType::Breakable,
+            GameObjectType::SecretCoin,
+            GameObjectType::Slope,
+            GameObjectType::Collectible,
+            GameObjectType::UserCoin,
+            GameObjectType::CollisionObject,
+            GameObjectType::Special,
+            GameObjectType::EnterEffectObject,
+            GameObjectType::AnimatedHazard
         };
 
-        return m_objectID == 38 || m_objectID == 749 || m_objectID == 2064 ||
-            keepColorObjs.contains(m_objectType);
+        return !std::ranges::contains(changeColorTypes, m_objectType);
     }
 
     void setObjectColor(const ccColor3B& color) {
