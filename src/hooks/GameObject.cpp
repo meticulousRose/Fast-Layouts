@@ -56,7 +56,8 @@ class $modify(GameObjectHook, GameObject) {
         if(!Manager::get().isEnabled())
             return GameObject::addGlow(std::move(p0));
 
-        auto isDecoration = [this] {
+        auto isDecoration = [m_objectID = m_objectID, m_isNoTouch = m_isNoTouch,
+                                m_objectType = m_objectType] {
             if(m_objectID == 44)
                 return false;
             if(m_isNoTouch || m_objectType == GameObjectType::Decoration)
@@ -73,11 +74,10 @@ class $modify(GameObjectHook, GameObject) {
             };
             // clang-format on
 
-            return std::ranges::any_of(
-                decoRanges, [id = m_objectID](auto range) {
-                    auto [min, max] = range;
-                    return id >= min && id <= max;
-                });
+            return std::ranges::any_of(decoRanges, [m_objectID](auto range) {
+                auto [min, max] = range;
+                return m_objectID >= min && m_objectID <= max;
+            });
         };
 
         if(isDecoration()) {

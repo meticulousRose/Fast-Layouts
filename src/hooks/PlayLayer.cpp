@@ -61,8 +61,8 @@ class $modify(PlayLayer) {
                 colorPairs;
             // clang-format on
             std::apply(
-                [this]<typename... Pairs>(const Pairs&...) {
-                    auto applyColor = [this]<typename Pair>() {
+                [m_effectManager = m_effectManager]<typename... Pairs>(const Pairs&...) {
+                    auto applyColor = [m_effectManager]<typename Pair>() {
                         if(ColorAction* action =
                                 m_effectManager->getColorAction(Pair::id))
                             action->m_color =
