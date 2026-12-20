@@ -16,7 +16,7 @@ class $modify(PlayLayer) {
                 if((id >= 2903 && id <= 2924) || (id >= 15 && id <= 17))
                     return true;
                 static constexpr std::array IDs{
-                    32, 1520, 1612, 1818, 3010, 3608
+                    32, 1520, 1612, 1818, 3010, 3029, 3030, 3608
                 };
                 return std::ranges::contains(IDs, id);
             };

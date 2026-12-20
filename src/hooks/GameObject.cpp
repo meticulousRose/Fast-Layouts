@@ -95,7 +95,7 @@ class $modify(GameObjectHook, GameObject) {
     }
 
     bool shouldKeepColor() const {
-        static constexpr std::array keepIDs{38, 749, 2064};
+        static constexpr std::array keepIDs{38, 44, 749, 2064};
         if(std::ranges::contains(keepIDs, m_objectID))
             return true;
 
@@ -119,7 +119,7 @@ class $modify(GameObjectHook, GameObject) {
     }
 
     void setObjectColor(const ccColor3B& color) {
-        if(!Manager::get().isEnabled() || m_objectID == 44)
+        if(!Manager::get().isEnabled())
             return GameObject::setObjectColor(color);
 
         if(m_objectID == 38)
@@ -143,6 +143,9 @@ class $modify(GameObjectHook, GameObject) {
             return GameObject::setChildColor(
                 getModSetting<ccColor3B, "obj-color">());
 
-        GameObject::setChildColor(color);
+        const auto finalColor =
+            shouldKeepColor() ? color : getModSetting<ccColor3B, "obj-color">();
+
+        GameObject::setChildColor(finalColor);
     }
 };
