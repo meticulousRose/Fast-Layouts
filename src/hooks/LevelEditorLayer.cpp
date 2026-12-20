@@ -1,13 +1,34 @@
 #include <Geode/modify/LevelEditorLayer.hpp>
 #include "../includes.hpp"
 
+import Manager;
+
 class $modify(LevelEditorLayer) {
     bool init(GJGameLevel* level, bool noUI) {
         if(!LevelEditorLayer::init(level, noUI))
             return false;
 
-        for(auto* obj : CCArrayExt<GameObject*>(m_objects))
-            obj->setOpacity(255);
+        auto task = runtime().spawnBlocking<std::vector<GameObject*>>([this] {
+            std::vector<GameObject*> objects;
+            if(m_objects && m_objects->data) {
+                const auto count = m_objects->data->num;
+                const std::span arr(
+                    reinterpret_cast<GameObject**>(m_objects->data->arr),
+                    count);
+
+                objects.reserve(count / 4);
+                for(GameObject* obj : arr)
+                    if (obj && obj->getOpacity() != 255)
+                        objects.push_back(obj);
+            }
+            return objects;
+        });
+
+        async::spawn(
+            std::move(task), [](const std::vector<GameObject*>& objects) {
+                for(auto& obj : objects)
+                    obj->setOpacity(255);
+            });
 
         return true;
     }
