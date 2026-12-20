@@ -47,7 +47,7 @@ class $modify(PlayLayer) {
             this->toggleBGEffectVisibility(false);
     }
 
-    void updateVisibility(float dt) {
+    void updateVisibility(f32 dt) {
         PlayLayer::updateVisibility(dt);
 
         if(Manager::get().isEnabled()) {
@@ -65,8 +65,8 @@ class $modify(PlayLayer) {
                     auto applyColor = [this]<typename Pair>() {
                         if(ColorAction* action =
                                 m_effectManager->getColorAction(Pair::id))
-                        action->m_color =
-                            getModSetting<ccColor3B, Pair::key>();
+                            action->m_color =
+                                getModSetting<ccColor3B, Pair::key>();
                     };
 
                     (applyColor.template operator()<Pairs>(), ...);

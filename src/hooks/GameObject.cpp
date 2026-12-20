@@ -28,14 +28,14 @@ class $modify(GameObjectHook, GameObject) {
         bool modLock{};
     };
 
-    void setOpacity(unsigned char opacity) {
+    void setOpacity(u8 opacity) {
         if(Manager::get().isEnabled()) {
             m_opacityMod  = 1.0;
             m_opacityMod2 = 1.0;
 
             const auto fields = m_fields.self();
             if(!fields->bypassOpacity)
-                opacity = 255 * getModSetting<float, "obj-opacity">();
+                opacity = 255 * getModSetting<f32, "obj-opacity">();
             else {
                 if(!fields->modLock)
                     return;

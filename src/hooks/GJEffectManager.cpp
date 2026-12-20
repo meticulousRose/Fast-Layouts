@@ -4,7 +4,7 @@
 import Manager;
 
 class $modify(GJEffectManager) {
-    void updateEffects(float dt) {
+    void updateEffects(f32 dt) {
         if(Manager::get().isEnabled()) {
             m_pulseEffectMap.clear();
             m_pulseEffectVector.clear();

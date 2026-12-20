@@ -4,9 +4,9 @@
 import Manager;
 
 class $modify(GJBaseGameLayer) {
-    void updateColor(ccColor3B& color, float fadeTime, int colorID,
-        bool blending, float opacity, ccHSVValue& copyHSV, int colorIDToCopy,
-        bool copyOpacity, EffectGameObject* callerObject, int unk1, int unk2) {
+    void updateColor(ccColor3B& color, f32 fadeTime, i32 colorID, bool blending,
+        f32 opacity, ccHSVValue& copyHSV, i32 colorIDToCopy, bool copyOpacity,
+        EffectGameObject* callerObject, i32 unk1, i32 unk2) {
 
         if(Manager::get().isEnabled())
             return;
