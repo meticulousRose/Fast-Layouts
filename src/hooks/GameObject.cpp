@@ -6,7 +6,7 @@ import Manager;
 static GameObject* getObjectByUniqueID(GJBaseGameLayer* gjbgl, int uniqueID) {
     if(!gjbgl || !gjbgl->m_objects)
         return nullptr;
-    for(auto* obj : geode::cocos::CCArrayExt<GameObject*>(gjbgl->m_objects))
+    for(auto* obj : CCArrayExt<GameObject*>(gjbgl->m_objects))
         if(obj && obj->m_uniqueID == uniqueID)
             return obj;
     return nullptr;
@@ -87,7 +87,7 @@ class $modify(GameObjectHook, GameObject) {
 
         if(m_classType != GameObjectClassType::Game &&
             m_classType != GameObjectClassType::Smart)
-            if(auto* obj = typeinfo_cast<EnhancedGameObject*>(this)) {
+            if(auto* obj = as<EnhancedGameObject*>(as<GameObject*>(this))) {
                 obj->m_disableRotation          = true;
                 obj->m_singleFrame              = 1;
                 obj->m_animationRandomizedStart = false;
