@@ -22,24 +22,54 @@ static GameObject* getObjectByUniqueID(
     return nullptr;
 }
 
-class $modify(GameObjectHook, GameObject) {
+class $modify(FLGameObject, GameObject) {
     struct Fields {
         bool bypassOpacity{};
         bool modLock{};
     };
 
     void setOpacity(u8 opacity) {
-        if(Manager::get().isEnabled()) {
-            m_opacityMod  = 1.0;
-            m_opacityMod2 = 1.0;
+        if(!Manager::get().isEnabled())
+            return GameObject::setOpacity(opacity);
 
-            const auto fields = m_fields.self();
-            if(!fields->bypassOpacity)
+        m_opacityMod  = 1.0;
+        m_opacityMod2 = 1.0;
+
+        const auto fields = m_fields.self();
+        if(fields->bypassOpacity && !fields->modLock)
+            return;
+
+        // clang-format off
+        static constexpr std::array portalTypes{
+            GameObjectType::InverseGravityPortal,
+            GameObjectType::NormalGravityPortal,
+            GameObjectType::ShipPortal,
+            GameObjectType::CubePortal,
+            GameObjectType::InverseMirrorPortal,
+            GameObjectType::NormalMirrorPortal,
+            GameObjectType::BallPortal,
+            GameObjectType::RegularSizePortal,
+            GameObjectType::MiniSizePortal,
+            GameObjectType::UfoPortal,
+            GameObjectType::Modifier,
+            GameObjectType::DualPortal,
+            GameObjectType::SoloPortal,
+            GameObjectType::WavePortal,
+            GameObjectType::RobotPortal,
+            GameObjectType::TeleportPortal,
+            GameObjectType::SpiderPortal,
+            GameObjectType::SwingPortal,
+            GameObjectType::GravityTogglePortal,
+        };
+        // clang-format on
+
+        static constexpr std::array portalAdj{38, 44, 749, 2064};
+        if(!fields->bypassOpacity) {
+            if(std::ranges::contains(portalAdj, m_objectID) ||
+                std::ranges::contains(portalTypes, m_objectType))
+                opacity = 255 * getModSetting<f32, "portal-opacity">();
+            else
                 opacity = 255 * getModSetting<f32, "obj-opacity">();
-            else {
-                if(!fields->modLock)
-                    return;
-            }
         }
 
         GameObject::setOpacity(opacity);
@@ -133,7 +163,7 @@ class $modify(GameObjectHook, GameObject) {
             return GameObject::setObjectColor(color);
 
         if(m_objectID == 38)
-            if(const auto parent = as<GameObjectHook*>(
+            if(const auto parent = as<FLGameObject*>(
                    getObjectByUniqueID(GJBaseGameLayer::get(), m_uniqueID - 1));
                 parent->m_isNoTouch) {
                 m_fields->bypassOpacity = true;
