@@ -33,7 +33,7 @@ if(EXISTS "${GEODE_FIELD}")
     if(NOT FIELD_CONTENT MATCHES "std::in_place_type")
         string(REPLACE
             "&FieldIntermediate::fieldDestructor"
-            "geode::Function<void(void*)>(std::in_place_type<void(*)(void*)>, &FieldIntermediate::fieldDestructor)"
+            "[]() { auto fn = [](void* ptr) { FieldIntermediate::fieldDestructor(ptr); }; return geode::Function<void(void*)>(std::in_place_type<decltype(fn)>, std::move(fn)); }()"
             FIELD_CONTENT
             "${FIELD_CONTENT}"
         )
