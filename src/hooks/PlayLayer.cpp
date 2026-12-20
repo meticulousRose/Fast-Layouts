@@ -4,12 +4,6 @@
 import Manager;
 
 class $modify(PlayLayer) {
-    template <i32 ID, string::ConstexprString Key>
-    struct ColorSetting {
-        static constexpr i32 id   = ID;
-        static constexpr auto key = Key;
-    };
-
     void addObject(GameObject* obj) {
         if(Manager::get().isEnabled()) {
             auto shouldDelete = [](i32 id) {
@@ -51,27 +45,23 @@ class $modify(PlayLayer) {
         PlayLayer::updateVisibility(dt);
 
         if(Manager::get().isEnabled()) {
-            // clang-format off
-            static constexpr std::tuple<
-                ColorSetting<1000, "bg-color">,
-                ColorSetting<1001, "g1-color">,
-                ColorSetting<1002, "line-color">,
-                ColorSetting<1004, "obj-color">,
-                ColorSetting<1009, "g2-color">>
-                colorPairs;
-            // clang-format on
-            std::apply(
-                [m_effectManager = m_effectManager]<typename... Pairs>(const Pairs&...) {
-                    auto applyColor = [m_effectManager]<typename Pair>() {
-                        if(ColorAction* action =
-                                m_effectManager->getColorAction(Pair::id))
-                            action->m_color =
-                                getModSetting<ccColor3B, Pair::key>();
-                    };
+            static constexpr StaticTuple<
+                StaticTuple<1000, string::ConstexprString{"bg-color"}>{},
+                StaticTuple<1001, string::ConstexprString{"g1-color"}>{},
+                StaticTuple<1002, string::ConstexprString{"line-color"}>{},
+                StaticTuple<1004, string::ConstexprString{"obj-color"}>{},
+                StaticTuple<1009, string::ConstexprString{"g2-color"}>{}>
+                colorSettings;
 
-                    (applyColor.template operator()<Pairs>(), ...);
-                },
-                colorPairs);
+            colorSettings.forEach([m_effectManager = m_effectManager](
+                                       auto setting) {
+                using Setting = decltype(setting);
+
+                if(ColorAction* action = m_effectManager->getColorAction(
+                       Setting::template get<0>()))
+                    action->m_color =
+                        getModSetting<ccColor3B, Setting::template get<1>()>();
+            });
         }
     }
 };

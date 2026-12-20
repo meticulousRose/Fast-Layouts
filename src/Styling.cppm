@@ -47,6 +47,28 @@ export {
         return value;
     }
 
+    template <auto... Values>
+    struct StaticTuple {
+        static constexpr size_t count = sizeof...(Values);
+        static constexpr std::tuple values{Values...};
+
+        template <size_t I>
+        static constexpr auto get() {
+            static_assert(I < count, "Out of bounds");
+            return std::get<I>(values);
+        }
+
+        template <typename T>
+        static constexpr auto get() {
+            return std::get<T>(values);
+        }
+
+        template <typename Fn>
+        static constexpr void forEach(Fn&& fn) {
+            (fn(Values), ...);
+        }
+    };
+
     template <typename T>
         requires std::is_function_v<T>
     using fnPtr = std::add_pointer_t<T>;
