@@ -63,8 +63,8 @@ export namespace fl::helper {
 
     bool isScaledPortal(const GameObject* obj) {
         return isPortalRelated(obj) &&
-            (obj->m_scaleX > getModSetting<f64, "scaled-portal-threshold">() ||
-                obj->m_scaleY >
+            (obj->m_scaleX >= getModSetting<f64, "scaled-portal-threshold">() ||
+                obj->m_scaleY >=
                     getModSetting<f64, "scaled-portal-threshold">());
     }
 
