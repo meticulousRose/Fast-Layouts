@@ -2,8 +2,20 @@
 #include "API.hpp"
 
 import Manager;
+static auto& mgr = Manager::get();
 
-namespace fl { // good enough
-    void setAntiCheat(bool state) { Manager::get().setAntiCheat(state); }
-    bool getAntiCheat() { return Manager::get().getAntiCheat(); }
+// clang-format off
+namespace fl::cheats { // good enough
+    void registerMod(const geode::Mod* mod) {
+        mgr.addModToAC(mod);
+    }
+
+    void unregisterMod(const geode::Mod* mod) {
+        mgr.removeModToAC(mod);
+    }
+
+    [[nodiscard]] bool isModRegistered(const geode::Mod* mod) {
+        return mgr.isModInAC(mod);
+    }
 }
+// clang-format on
