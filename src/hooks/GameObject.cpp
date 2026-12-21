@@ -21,7 +21,7 @@ class $modify(FLGameObject, GameObject) {
         if(fields->bypassOpacity && !fields->modLock)
             return;
 
-        if(!fields->bypassOpacity) {
+        if(!fields->bypassOpacity && m_objectID != 44) {
             if(fl::helper::isScaledPortal(this))
                 opacity = 255 * getModSetting<f64, "scaled-portal-opacity">();
             else if(fl::helper::isPortalRelated(this))
