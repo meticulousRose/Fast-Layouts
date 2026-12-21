@@ -4,6 +4,7 @@
 
 import OptionsAPI;
 import Manager;
+static auto& mgr = Manager::get();
 
 class $modify(FLGameLevel, GJGameLevel) {
     struct Fields {
@@ -13,8 +14,7 @@ class $modify(FLGameLevel, GJGameLevel) {
 
 class $modify(PlayLayer) {
     bool init(GJGameLevel* level, bool dontCreateObjects) {
-        Manager::get().setState(
-            as<FLGameLevel*>(level)->m_fields->m_layoutMode);
+        mgr.setState(as<FLGameLevel*>(level)->m_fields->m_layoutMode);
         return PlayLayer::init(level, dontCreateObjects);
     }
 };

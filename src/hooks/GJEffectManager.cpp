@@ -2,10 +2,11 @@
 #include "../includes.hpp"
 
 import Manager;
+static auto& mgr = Manager::get();
 
 class $modify(GJEffectManager) {
     void updateEffects(f32 dt) {
-        if(Manager::get().isEnabled()) {
+        if(mgr.isEnabled()) {
             m_pulseEffectMap.clear();
             m_pulseEffectVector.clear();
             m_opacityEffectMap.clear();

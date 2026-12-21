@@ -5,6 +5,7 @@ module;
 export module Manager;
 
 export import Utils; // im lazy
+export import Helper;
 
 export class Manager {
     bool state{};
@@ -23,6 +24,7 @@ public:
     void setAntiCheat(const bool in) { antiCheat = in; }
     bool getAntiCheat() const { return antiCheat; }
 
+    // thingys for special blocks
     void setTriggerVars(GameObject* in) {
         if(in) {
             trigger      = in;
