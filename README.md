@@ -15,6 +15,25 @@ For more info, see [our docs](https://docs.geode-sdk.org/getting-started/create-
 geode build
 ```
 
+# API
+This mod comes with an API that can be used to disable use of this mod.
+The API is as follows:
+```cpp
+#include <metrose.fast-layouts/API.hpp>
+
+$on_mod(Loaded){
+    // to enable the anticheat, register your mod
+    fl::cheats::registerMod();
+    
+    // to disable the anticheat, unregister your mod and it will be disabled when there are no registered mods
+    fl::cheats::unregisterMod();
+    
+    // you can also check if your mod is currently registered
+    if(fl::cheats::isModRegistered())
+        // oh look it is!
+}
+```
+
 # Resources
 * [Geode SDK Documentation](https://docs.geode-sdk.org/)
 * [Geode SDK Source Code](https://github.com/geode-sdk/geode/)

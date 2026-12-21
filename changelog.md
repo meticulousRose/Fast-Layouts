@@ -1,3 +1,18 @@
+# 1.2.0-beta
+- Added show special blocks (e.g. D-blocks, collision blocks, force blocks)
+- Added separate opacity settings for portals and scaled portals
+- Added disabling of all color overrides (ig sure)
+- Changed AntiCheat API (so it won't disable prematurel and can be set for specific levels)
+    - Breaking change, but no one's using it yet soooo...
+    - Also added documentation for it (it's simple though)
+- Minor performance improvements probably
+- Fixed the background and ground trigger still activating
+- Fixed checkpoints being affected by layout mode (I swear this time)
+- Updated the mod's about.md to be more colorful and helpful
+- Major code refactoring
+- Removed Boost dependency
+- And a whole lot more I think.
+
 # 1.1.0-beta
 - Added customization for level background, ground, and line type
 - Fixed orbs not freezing rotation
