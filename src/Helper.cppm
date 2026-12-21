@@ -56,6 +56,13 @@ export namespace fl::helper {
             std::ranges::contains(types, obj->m_objectType);
     }
 
+    bool isScaledPortal(const GameObject* obj) {
+        return isPortalRelated(obj) &&
+            (obj->m_scaleX > getModSetting<f64, "scaled-portal-threshold">() ||
+                obj->m_scaleY >
+                    getModSetting<f64, "scaled-portal-threshold">());
+    }
+
     bool isDecoration(const GameObject* obj) {
         if(obj->m_objectID == 44)
             return false;

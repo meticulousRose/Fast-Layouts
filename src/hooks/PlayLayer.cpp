@@ -38,7 +38,7 @@ class $modify(PlayLayer) {
             label->setScale(0.45f);
             label->setPosition(obj->getContentSize() / 2.f);
             label->setColor(getModSetting<ccColor3B, "obj-color">());
-            label->setOpacity(255 * getModSetting<f32, "obj-opacity">());
+            label->setOpacity(255 * getModSetting<f64, "obj-opacity">());
             obj->addChild(label, 1);
         }
 

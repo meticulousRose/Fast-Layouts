@@ -22,10 +22,12 @@ class $modify(FLGameObject, GameObject) {
             return;
 
         if(!fields->bypassOpacity) {
-            if(fl::helper::isPortalRelated(this))
-                opacity = 255 * getModSetting<f32, "portal-opacity">();
+            if(fl::helper::isScaledPortal(this))
+                opacity = 255 * getModSetting<f64, "scaled-portal-opacity">();
+            else if(fl::helper::isPortalRelated(this))
+                opacity = 255 * getModSetting<f64, "portal-opacity">();
             else
-                opacity = 255 * getModSetting<f32, "obj-opacity">();
+                opacity = 255 * getModSetting<f64, "obj-opacity">();
         }
 
         GameObject::setOpacity(opacity);
