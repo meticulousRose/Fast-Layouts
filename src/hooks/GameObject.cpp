@@ -51,7 +51,6 @@ class $modify(FLGameObject, GameObject) {
             GameObjectType::RegularSizePortal,
             GameObjectType::MiniSizePortal,
             GameObjectType::UfoPortal,
-            GameObjectType::Modifier,
             GameObjectType::DualPortal,
             GameObjectType::SoloPortal,
             GameObjectType::WavePortal,
@@ -59,13 +58,15 @@ class $modify(FLGameObject, GameObject) {
             GameObjectType::TeleportPortal,
             GameObjectType::SpiderPortal,
             GameObjectType::SwingPortal,
-            GameObjectType::GravityTogglePortal,
+            GameObjectType::GravityTogglePortal
         };
         // clang-format on
 
-        static constexpr std::array portalAdj{38, 44, 749, 2064};
+        static constexpr std::array portalIDs{
+            38, 44, 200, 201, 202, 203, 749, 1334, 2064
+        };
         if(!fields->bypassOpacity) {
-            if(std::ranges::contains(portalAdj, m_objectID) ||
+            if(std::ranges::contains(portalIDs, m_objectID) ||
                 std::ranges::contains(portalTypes, m_objectType))
                 opacity = 255 * getModSetting<f32, "portal-opacity">();
             else
@@ -135,7 +136,9 @@ class $modify(FLGameObject, GameObject) {
     }
 
     bool shouldKeepColor() const {
-        static constexpr std::array keepIDs{38, 44, 749, 2064};
+        static constexpr std::array keepIDs{
+            38, 44, 200, 201, 202, 203, 749, 1334, 1594, 2064
+        };
         if(std::ranges::contains(keepIDs, m_objectID))
             return true;
 
@@ -143,11 +146,13 @@ class $modify(FLGameObject, GameObject) {
         static constexpr std::array changeColorTypes{
             GameObjectType::Solid,
             GameObjectType::Hazard,
+            GameObjectType::Modifier,
             GameObjectType::Breakable,
             GameObjectType::SecretCoin,
             GameObjectType::Slope,
             GameObjectType::Collectible,
             GameObjectType::UserCoin,
+            GameObjectType::CustomRing,
             GameObjectType::CollisionObject,
             GameObjectType::Special,
             GameObjectType::EnterEffectObject,
@@ -187,5 +192,21 @@ class $modify(FLGameObject, GameObject) {
             shouldKeepColor() ? color : getModSetting<ccColor3B, "obj-color">();
 
         GameObject::setChildColor(finalColor);
+    }
+
+    void customSetup() override {
+        auto shouldVisible = [](i32 id) {
+            static constexpr std::array IDs{
+                1755, 1813, 1829, 1859, 2866, 2069, 3645, 3640, 1816, 3643
+            };
+            return std::ranges::contains(IDs, id);
+        };
+
+        const bool editorEnabled = m_editorEnabled;
+        const i32 id             = m_objectID;
+        m_editorEnabled          = editorEnabled || shouldVisible(id);
+
+        GameObject::customSetup();
+        m_editorEnabled = editorEnabled;
     }
 };

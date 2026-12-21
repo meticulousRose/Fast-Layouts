@@ -15,8 +15,45 @@ class $modify(PlayLayer) {
                 return std::ranges::contains(IDs, id);
             };
 
+            auto shouldVisible = [](i32 id) {
+                static constexpr std::array IDs{
+                    1755, 1813, 1829, 1859, 2866, 2069, 3645, 3640, 1816, 3643
+                };
+                return std::ranges::contains(IDs, id);
+            };
+
             if(shouldDelete(obj->m_objectID))
                 return; // disable some effects
+
+            if(shouldVisible(obj->m_objectID)) // actually evil
+                if(!as<EffectGameObject*>(obj)->m_isTouchTriggered) {
+                    Manager::get().setTriggerVars(obj);
+
+                    const auto letter = [obj] -> std::string {
+                        switch(obj->m_objectID) {
+                            case 1755:
+                                return "D";
+                            case 1813:
+                                return "J";
+                            case 1829:
+                                return "S";
+                            case 1859:
+                                return "H";
+                            case 2866:
+                                return "F";
+                            default:
+                                return "";
+                        }
+                    }();
+
+                    auto* label = Label::create(letter, "bigFont.fnt");
+                    label->setScale(0.45f);
+                    label->setPosition(obj->getContentSize() / 2.f);
+                    label->setColor(getModSetting<ccColor3B, "obj-color">());
+                    label->setOpacity(
+                        255 * getModSetting<f32, "obj-opacity">());
+                    obj->addChild(label, 1);
+                }
 
             obj->m_activeMainColorID   = -1;
             obj->m_activeDetailColorID = -1;
@@ -54,7 +91,7 @@ class $modify(PlayLayer) {
                 colorSettings;
 
             colorSettings.forEach([m_effectManager = m_effectManager](
-                                       auto setting) {
+                                      auto setting) {
                 using Setting = decltype(setting);
 
                 if(ColorAction* action = m_effectManager->getColorAction(

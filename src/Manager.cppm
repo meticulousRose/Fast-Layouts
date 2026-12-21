@@ -10,6 +10,9 @@ export class Manager {
     bool state{};
     bool antiCheat{};
 
+    GameObject* trigger{};
+    i32 sectionIndex{};
+
 public:
     static auto& get() {
         static auto i = Manager();
@@ -19,6 +22,16 @@ public:
     // le api
     void setAntiCheat(const bool in) { antiCheat = in; }
     bool getAntiCheat() const { return antiCheat; }
+
+    void setTriggerVars(GameObject* in) {
+        if(in) {
+            trigger      = in;
+            sectionIndex = in->m_outerSectionIndex;
+        } else
+            trigger = nullptr;
+    }
+    GameObject* getTrigger() const { return trigger; }
+    bool getSectionIndex() const { return sectionIndex; }
 
     void setState(const bool in) { state = in; }
     bool isEnabled() const { // level editor no no
