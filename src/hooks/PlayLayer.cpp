@@ -42,17 +42,19 @@ class $modify(PlayLayer) {
             obj->addChild(label, 1);
         }
 
-        obj->m_activeMainColorID   = -1;
-        obj->m_activeDetailColorID = -1;
-        obj->m_isHide              = false;
-        obj->m_isDontFade          = true;
-        obj->m_isDontEnter         = true;
-        obj->m_hasNoGlow           = true;
-        obj->m_detailUsesHSV       = false;
-        obj->m_baseUsesHSV         = false;
-        obj->m_usesAudioScale      = false;
-        obj->m_hasNoParticles      = true;
-        obj->m_hasParticles        = false;
+        if(getModSetting<bool, "color-override">()) {
+            obj->m_activeMainColorID   = -1;
+            obj->m_activeDetailColorID = -1;
+            obj->m_detailUsesHSV       = false;
+            obj->m_baseUsesHSV         = false;
+        }
+        obj->m_isHide         = false;
+        obj->m_isDontFade     = true;
+        obj->m_isDontEnter    = true;
+        obj->m_hasNoGlow      = true;
+        obj->m_usesAudioScale = false;
+        obj->m_hasNoParticles = true;
+        obj->m_hasParticles   = false;
 
         PlayLayer::addObject(obj);
     }
@@ -67,7 +69,7 @@ class $modify(PlayLayer) {
     void updateVisibility(f32 dt) {
         PlayLayer::updateVisibility(dt);
 
-        if(mgr.isEnabled()) {
+        if(mgr.isEnabled() && getModSetting<bool, "color-override">()) {
             static constexpr StaticTuple<
                 StaticTuple<1000, string::ConstexprString{"bg-color"}>{},
                 StaticTuple<1001, string::ConstexprString{"g1-color"}>{},

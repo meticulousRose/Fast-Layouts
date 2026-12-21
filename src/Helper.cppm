@@ -12,15 +12,20 @@ export namespace fl::helper {
         if((id >= 2903 && id <= 2924) || (id >= 15 && id <= 17))
             return true;
         static constexpr std::array IDs{
-            32, 1520, 1612, 1818, 3010, 3029, 3030, 3608
+            32, 1520, 1612, 1818, 3010, 3029, 3030, 3031, 3608
         };
-        return std::ranges::contains(IDs, id);
+
+        const bool tint =
+            !getModSetting<bool, "color-override">() && id == 3010;
+
+        return std::ranges::contains(IDs, id) || tint;
     };
 
     bool isSpecialBlock(i32 id) {
         static constexpr std::array IDs{
             1755, 1813, 1829, 1859, 2866, 2069, 3645, 3640, 1816, 3643
         };
+
         return std::ranges::contains(IDs, id);
     };
 

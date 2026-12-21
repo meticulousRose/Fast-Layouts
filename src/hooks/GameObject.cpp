@@ -83,7 +83,8 @@ class $modify(FLGameObject, GameObject) {
                 m_fields->modLock = false;
             }
 
-        const auto finalColor = fl::helper::shouldKeepColor(this)
+        const auto finalColor = fl::helper::shouldKeepColor(this) ||
+                !getModSetting<bool, "color-override">()
             ? color
             : getModSetting<ccColor3B, "obj-color">();
 
@@ -91,15 +92,11 @@ class $modify(FLGameObject, GameObject) {
     }
 
     void setChildColor(const ccColor3B& color) {
-        if(mgr.isEnabled() && !fl::helper::shouldKeepColor(this))
-            return GameObject::setChildColor(
-                getModSetting<ccColor3B, "obj-color">());
+        if(!mgr.isEnabled() || !getModSetting<bool, "color-override">() ||
+            fl::helper::shouldKeepColor(this))
+            return GameObject::setChildColor(color);
 
-        const auto finalColor = fl::helper::shouldKeepColor(this)
-            ? color
-            : getModSetting<ccColor3B, "obj-color">();
-
-        GameObject::setChildColor(finalColor);
+        GameObject::setChildColor(getModSetting<ccColor3B, "obj-color">());
     }
 
     void customSetup() override {

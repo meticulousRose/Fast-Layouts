@@ -9,8 +9,11 @@ class $modify(GJBaseGameLayer) {
         f32 opacity, ccHSVValue& copyHSV, i32 colorIDToCopy, bool copyOpacity,
         EffectGameObject* callerObject, i32 unk1, i32 unk2) {
 
-        if(mgr.isEnabled())
-            return;
+        if(mgr.isEnabled()) {
+            if(getModSetting<bool, "color-override">())
+                return;
+            blending = false;
+        }
 
         GJBaseGameLayer::updateColor(color, fadeTime, colorID, blending,
             opacity, copyHSV, colorIDToCopy, copyOpacity, callerObject, unk1,

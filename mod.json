@@ -119,6 +119,12 @@
             "type": "title",
             "name": "Misc."
         },
+        "color-override": {
+            "type": "bool",
+            "name": "Color Override",
+            "default": true,
+            "description": "Enables overriding of a level's colors and disables related triggers"
+        },
         "special-block-visibility": {
             "type": "bool",
             "name": "Show Special Blocks",
@@ -128,7 +134,7 @@
         "scaled-portal-threshold": {
             "type": "float",
             "name": "Scaled Portal Threshold",
-            "default": 4.00,
+            "default": 2.00,
             "description": "aquix moment",
             "min": 1.00,
             "max": 10.00,
