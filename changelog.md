@@ -2,7 +2,7 @@
 - Added show special blocks (e.g. D-blocks, collision blocks, force blocks)
 - Added separate opacity settings for portals and scaled portals
 - Added disabling of all color overrides (ig sure)
-- Changed AntiCheat API (so it won't disable prematurel and can be set for specific levels)
+- Changed AntiCheat API (so it won't disable prematurely and can be set for specific levels)
     - Breaking change, but no one's using it yet soooo...
     - Also added documentation for it (it's simple though)
 - Minor performance improvements probably
