@@ -25,7 +25,8 @@ class $modify(PlayLayer) {
             if(shouldDelete(obj->m_objectID))
                 return; // disable some effects
 
-            if(shouldVisible(obj->m_objectID)) // actually evil
+            if(getModSetting<bool, "special-block-visibility">() &&
+                shouldVisible(obj->m_objectID)) // actually evil
                 if(!as<EffectGameObject*>(obj)->m_isTouchTriggered) {
                     Manager::get().setTriggerVars(obj);
 

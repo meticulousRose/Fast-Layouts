@@ -65,6 +65,7 @@ class $modify(FLGameObject, GameObject) {
         static constexpr std::array portalIDs{
             38, 44, 200, 201, 202, 203, 749, 1334, 2064
         };
+
         if(!fields->bypassOpacity) {
             if(std::ranges::contains(portalIDs, m_objectID) ||
                 std::ranges::contains(portalTypes, m_objectType))
@@ -201,6 +202,10 @@ class $modify(FLGameObject, GameObject) {
             };
             return std::ranges::contains(IDs, id);
         };
+
+        if(!Manager::get().isEnabled() ||
+            !getModSetting<bool, "special-block-visibility">())
+            return GameObject::customSetup();
 
         const bool editorEnabled = m_editorEnabled;
         const i32 id             = m_objectID;
