@@ -8,18 +8,22 @@ export module Cache;
 export Result<GJBaseGameLayer&> getGJBGL();
 
 static GJBaseGameLayer* ptrGJBGL{};
-class $modify(Cache, GJBaseGameLayer) {
+class $modify(CachedGJBGL, GJBaseGameLayer) {
+    struct Fields {
+        GJBaseGameLayer* self = nullptr;
+        ~Fields() {
+            if(ptrGJBGL == self)
+                ptrGJBGL = nullptr;
+        }
+    };
+
     bool init() {
         if(!GJBaseGameLayer::init())
             return false;
-        ptrGJBGL = this;
-        return true;
-    }
 
-    void destructor() {
-        if(ptrGJBGL == this)
-            ptrGJBGL = nullptr;
-        GJBaseGameLayer::~GJBaseGameLayer();
+        ptrGJBGL        = this;
+        m_fields->self  = this;
+        return true;
     }
 };
 
