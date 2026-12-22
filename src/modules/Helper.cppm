@@ -8,57 +8,112 @@ import Utils;
 
 // things got a little crazy
 export namespace fl::helper {
-    bool isEffectObj(i32 id) { // kinda accurate name
-        if((id >= 2903 && id <= 2924) || (id >= 15 && id <= 17))
+    enum class ObjIDs : i32 {
+        TallRod                    = 15,
+        MediumRod                  = 16,
+        ShortRod                   = 17,
+        EnableGhostTrail           = 32,
+        PortalBack                 = 38,
+        Checkpoint                 = 44,
+        SlowSpeed                  = 200,
+        NormalSpeed                = 201,
+        FastSpeed                  = 202,
+        FasterSpeed                = 203,
+        LinkedOrangeTeleport       = 749,
+        FastestSpeed               = 1334,
+        ShakeTrigger               = 1520,
+        ToggleOrb                  = 1594,
+        HidePlayer                 = 1612,
+        DBlock                     = 1755,
+        JBlock                     = 1813,
+        CollisionBlock             = 1816,
+        BGEffectOn                 = 1818,
+        SBlock                     = 1829,
+        HBlock                     = 1859,
+        UnlinkedOrangeTeleport     = 2064,
+        ForceBlock                 = 2069,
+        FBlock                     = 2866,
+        GradientTrigger            = 2903,
+        ShaderTrigger              = 2904,
+        ShockWaveTrigger           = 2905,
+        ShockLineTrigger           = 2907,
+        GlitchTrigger              = 2909,
+        ChromaticAberrationTrigger = 2910,
+        ChromaticGlitchTrigger     = 2911,
+        PixelateTrigger            = 2912,
+        LensCircleTrigger          = 2913,
+        RadialBlurTrigger          = 2914,
+        MotionBlurTrigger          = 2915,
+        BulgeTrigger               = 2916,
+        PinchTrigger               = 2917,
+        GrayscaleTrigger           = 2919,
+        SepiaTrigger               = 2920,
+        InvertColorTrigger         = 2921,
+        HueTrigger                 = 2922,
+        EditColorTrigger           = 2923,
+        SplitScreenTrigger         = 2924,
+        AreaTint                   = 3010,
+        ChangeBG                   = 3029,
+        ChangeG                    = 3030,
+        ChangeMG                   = 3031,
+        SpawnParticles             = 3608,
+        StateBlock                 = 3640,
+        ToggleBlock                = 3643,
+        ForceCircle                = 3645
+    };
+
+    bool isEffectObj(ObjIDs id) { // kinda accurate name
+        if((id >= ObjIDs::GradientTrigger &&
+               id <= ObjIDs::SplitScreenTrigger) ||
+            (id >= ObjIDs::TallRod && id <= ObjIDs::ShortRod))
             return true;
+
         static constexpr std::array IDs{
-            32, 1520, 1612, 1818, 3010, 3029, 3030, 3031, 3608
+            ObjIDs::EnableGhostTrail, ObjIDs::ShakeTrigger, ObjIDs::HidePlayer,
+            ObjIDs::BGEffectOn, ObjIDs::AreaTint, ObjIDs::ChangeBG,
+            ObjIDs::ChangeG, ObjIDs::ChangeMG, ObjIDs::SpawnParticles
         };
 
         const bool tint =
-            !getModSetting<bool, "color-override">() && id == 3010;
+            !getModSetting<bool, "color-override">() && id == ObjIDs::AreaTint;
 
-        return std::ranges::contains(IDs, id) || tint;
+
+        return Lookup<IDs>::contains(id) || tint;
     };
 
-    bool isSpecialBlock(i32 id) {
+    bool isSpecialBlock(ObjIDs id) {
         static constexpr std::array IDs{
-            1755, 1813, 1829, 1859, 2866, 2069, 3645, 3640, 1816, 3643
+            ObjIDs::DBlock, ObjIDs::JBlock, ObjIDs::SBlock, ObjIDs::HBlock,
+            ObjIDs::FBlock, ObjIDs::ForceBlock, ObjIDs::ForceCircle,
+            ObjIDs::StateBlock, ObjIDs::CollisionBlock, ObjIDs::ToggleBlock
         };
 
-        return std::ranges::contains(IDs, id);
+        return Lookup<IDs>::contains(id);
     };
 
     bool isPortalRelated(const GameObject* obj) {
-        // clang-format off
         static constexpr std::array types{
             GameObjectType::InverseGravityPortal,
-            GameObjectType::NormalGravityPortal,
-            GameObjectType::ShipPortal,
-            GameObjectType::CubePortal,
-            GameObjectType::InverseMirrorPortal,
-            GameObjectType::NormalMirrorPortal,
-            GameObjectType::BallPortal,
-            GameObjectType::RegularSizePortal,
-            GameObjectType::MiniSizePortal,
-            GameObjectType::UfoPortal,
-            GameObjectType::DualPortal,
-            GameObjectType::SoloPortal,
-            GameObjectType::WavePortal,
-            GameObjectType::RobotPortal,
-            GameObjectType::TeleportPortal,
-            GameObjectType::SpiderPortal,
-            GameObjectType::SwingPortal,
+            GameObjectType::NormalGravityPortal, GameObjectType::ShipPortal,
+            GameObjectType::CubePortal, GameObjectType::InverseMirrorPortal,
+            GameObjectType::NormalMirrorPortal, GameObjectType::BallPortal,
+            GameObjectType::RegularSizePortal, GameObjectType::MiniSizePortal,
+            GameObjectType::UfoPortal, GameObjectType::DualPortal,
+            GameObjectType::SoloPortal, GameObjectType::WavePortal,
+            GameObjectType::RobotPortal, GameObjectType::TeleportPortal,
+            GameObjectType::SpiderPortal, GameObjectType::SwingPortal,
             GameObjectType::GravityTogglePortal
         };
-        // clang-format on
 
         static constexpr std::array IDs{
-            38, 44, 200, 201, 202, 203, 749, 1334, 2064
+            ObjIDs::PortalBack, ObjIDs::Checkpoint, ObjIDs::SlowSpeed,
+            ObjIDs::NormalSpeed, ObjIDs::FastSpeed, ObjIDs::FasterSpeed,
+            ObjIDs::LinkedOrangeTeleport, ObjIDs::FastestSpeed,
+            ObjIDs::UnlinkedOrangeTeleport
         };
 
-        return std::ranges::contains(IDs, obj->m_objectID) ||
-            std::ranges::contains(types, obj->m_objectType);
+        return Lookup<IDs>::contains(as<ObjIDs>(obj->m_objectID)) ||
+            Lookup<types>::contains(obj->m_objectType);
     }
 
     bool isScaledPortal(const GameObject* obj) {
@@ -69,7 +124,7 @@ export namespace fl::helper {
     }
 
     bool isDecoration(const GameObject* obj) {
-        if(obj->m_objectID == 44)
+        if(as<ObjIDs>(obj->m_objectID) == ObjIDs::Checkpoint)
             return false;
         if(obj->m_isNoTouch || obj->m_objectType == GameObjectType::Decoration)
             return true;
@@ -85,40 +140,31 @@ export namespace fl::helper {
         };
         // clang-format on
 
-        return std::ranges::any_of(
-            decoRanges, [id = obj->m_objectID](auto range) {
-                auto [min, max] = range;
-                return id >= min && id <= max;
-            });
+        return Lookup<decoRanges>::contains(obj->m_objectID);
     }
 
     bool shouldKeepColor(const GameObject* obj) {
         static constexpr std::array IDs{
-            38, 44, 200, 201, 202, 203, 749, 1334, 1594, 2064
+            ObjIDs::PortalBack, ObjIDs::Checkpoint, ObjIDs::SlowSpeed,
+            ObjIDs::NormalSpeed, ObjIDs::FastSpeed, ObjIDs::FasterSpeed,
+            ObjIDs::LinkedOrangeTeleport, ObjIDs::FastestSpeed,
+            ObjIDs::ToggleOrb, ObjIDs::UnlinkedOrangeTeleport
         };
 
-        if(std::ranges::contains(IDs, obj->m_objectID))
+        if(Lookup<IDs>::contains(as<ObjIDs>(obj->m_objectID)))
             return true;
 
-        // clang-format off
         static constexpr std::array types{
-            GameObjectType::Solid,
-            GameObjectType::Hazard,
-            GameObjectType::Modifier,
-            GameObjectType::Breakable,
-            GameObjectType::SecretCoin,
-            GameObjectType::Slope,
-            GameObjectType::Collectible,
-            GameObjectType::UserCoin,
-            GameObjectType::CustomRing,
-            GameObjectType::CollisionObject,
-            GameObjectType::Special,
-            GameObjectType::EnterEffectObject,
+            GameObjectType::Solid, GameObjectType::Hazard,
+            GameObjectType::Modifier, GameObjectType::Breakable,
+            GameObjectType::SecretCoin, GameObjectType::Slope,
+            GameObjectType::Collectible, GameObjectType::UserCoin,
+            GameObjectType::CustomRing, GameObjectType::CollisionObject,
+            GameObjectType::Special, GameObjectType::EnterEffectObject,
             GameObjectType::AnimatedHazard
         };
-        // clang-format on
 
-        return !std::ranges::contains(types, obj->m_objectType);
+        return !Lookup<types>::contains(obj->m_objectType);
     }
 
     GameObject* getObjectByUniqueID(
