@@ -6,6 +6,7 @@ export module Manager;
 
 export import Utils; // im lazy
 export import Helper;
+export import Cache;
 
 export class Manager {
     bool state{};
@@ -36,8 +37,8 @@ public:
 
     void setState(const bool in) { state = in; }
     bool isEnabled() const { // level editor no no
-        const auto whoLivesInAPineappleUnderTheSea = GJBaseGameLayer::get();
-        return state && whoLivesInAPineappleUnderTheSea &&
-            !whoLivesInAPineappleUnderTheSea->m_isEditor && !isACActive();
+        const auto spongebob = getGJBGL();
+        return state && spongebob && !spongebob.unwrap().m_isEditor &&
+            !isACActive();
     }
 };

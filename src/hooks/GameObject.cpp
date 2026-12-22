@@ -75,7 +75,7 @@ class $modify(FLGameObject, GameObject) {
         if(m_objectID == 38)
             if(const auto parent =
                     as<FLGameObject*>(fl::helper::getObjectByUniqueID(
-                        GJBaseGameLayer::get(), m_uniqueID - 1));
+                        &getGJBGL().unwrap(), m_uniqueID - 1));
                 parent->m_isNoTouch) {
                 m_fields->bypassOpacity = true;
                 m_fields->modLock       = true;
