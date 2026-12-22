@@ -35,14 +35,4 @@ class $modify(GJBaseGameLayer) {
         GJBaseGameLayer::loadLevelSettings();
     }
     // clang-format on
-
-    void addToGroups(GameObject* obj, bool duplicateTrigger) {
-        if(mgr.getTrigger() == obj) {
-            obj->m_outerSectionIndex = mgr.getSectionIndex();
-            GJBaseGameLayer::addToSection(obj);
-            mgr.setTriggerVars(nullptr);
-        }
-
-        GJBaseGameLayer::addToGroups(obj, duplicateTrigger);
-    }
 };

@@ -15,8 +15,6 @@ class $modify(PlayLayer) {
         if(getModSetting<bool, "special-block-visibility">() &&
             fl::helper::isSpecialBlock(obj->m_objectID) &&
             !as<EffectGameObject*>(obj)->m_isTouchTriggered) {
-            mgr.setTriggerVars(obj);
-
             const auto letter = [obj] -> std::string {
                 switch(obj->m_objectID) {
                     case 1755:
@@ -34,12 +32,14 @@ class $modify(PlayLayer) {
                 }
             }();
 
-            auto* label = Label::create(letter, "bigFont.fnt");
-            label->setScale(0.45f);
-            label->setPosition(obj->getContentSize() / 2.f);
-            label->setColor(getModSetting<ccColor3B, "obj-color">());
-            label->setOpacity(255 * getModSetting<f64, "obj-opacity">());
-            obj->addChild(label, 1);
+            if(letter != "") {
+                auto* label = Label::create(letter, "bigFont.fnt");
+                label->setScale(0.45f);
+                label->setPosition(obj->getContentSize() / 2.f);
+                label->setColor(getModSetting<ccColor3B, "obj-color">());
+                label->setOpacity(255 * getModSetting<f64, "obj-opacity">());
+                obj->addChild(label, 1);
+            }
         }
 
         if(getModSetting<bool, "color-override">()) {

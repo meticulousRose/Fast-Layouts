@@ -11,9 +11,6 @@ export class Manager {
     bool state{};
     std::vector<const Mod*> antiCheat{};
 
-    GameObject* trigger{};
-    i32 sectionIndex{};
-
 public:
     static auto& get() {
         static auto i = Manager();
@@ -36,17 +33,6 @@ public:
             antiCheat.pop_back();
         }
     }
-
-    // thingys for special blocks
-    void setTriggerVars(GameObject* in) {
-        if(in) {
-            trigger      = in;
-            sectionIndex = in->m_outerSectionIndex;
-        } else
-            trigger = nullptr;
-    }
-    GameObject* getTrigger() const { return trigger; }
-    bool getSectionIndex() const { return sectionIndex; }
 
     void setState(const bool in) { state = in; }
     bool isEnabled() const { // level editor no no
