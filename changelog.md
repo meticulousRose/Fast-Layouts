@@ -1,3 +1,8 @@
+# 1.2.1-beta
+- Fixed some misspellings and stuff
+- Reverted async changes (probably didn't do much anyways)
+- Changed portal scale threshold to be inclusive
+
 # 1.2.0-beta
 - Added show special blocks (e.g. D-blocks, collision blocks, force blocks)
 - Added separate opacity settings for portals and scaled portals
