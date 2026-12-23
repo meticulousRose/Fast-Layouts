@@ -104,9 +104,9 @@ class $modify(FLGameObject, GameObject) {
             !getModSetting<bool, "special-block-visibility">())
             return GameObject::customSetup();
 
-        const bool editorEnabled    = m_editorEnabled;
-        const fl::helper::ObjIDs id = as<fl::helper::ObjIDs>(m_objectID);
-        m_editorEnabled             = editorEnabled || isSpecialBlock(id);
+        const bool editorEnabled = m_editorEnabled;
+        const i32 id             = m_objectID;
+        m_editorEnabled = editorEnabled || fl::helper::isSpecialBlock(id);
 
         GameObject::customSetup();
         m_editorEnabled = editorEnabled;

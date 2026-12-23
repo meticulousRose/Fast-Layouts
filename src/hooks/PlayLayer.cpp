@@ -9,11 +9,11 @@ class $modify(PlayLayer) {
         if(!mgr.isEnabled())
             return PlayLayer::addObject(obj);
 
-        if(isEffectObj(as<fl::helper::ObjIDs>(obj->m_objectID)))
+        if(fl::helper::isEffectObj(obj->m_objectID))
             return; // disable some effects
 
         if(getModSetting<bool, "special-block-visibility">() &&
-            isSpecialBlock(as<fl::helper::ObjIDs>(obj->m_objectID)) &&
+            fl::helper::isSpecialBlock(obj->m_objectID) &&
             !as<EffectGameObject*>(obj)->m_isTouchTriggered) {
             const auto letter = [obj] -> std::string {
                 switch(obj->m_objectID) {

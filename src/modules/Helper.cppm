@@ -6,63 +6,65 @@ export module Helper;
 
 import Utils;
 
+#define i32_entry static constexpr i32
+
 // things got a little crazy
 export namespace fl::helper {
-    enum class ObjIDs : i32 {
-        TallRod                    = 15,
-        MediumRod                  = 16,
-        ShortRod                   = 17,
-        EnableGhostTrail           = 32,
-        PortalBack                 = 38,
-        Checkpoint                 = 44,
-        SlowSpeed                  = 200,
-        NormalSpeed                = 201,
-        FastSpeed                  = 202,
-        FasterSpeed                = 203,
-        LinkedOrangeTeleport       = 749,
-        FastestSpeed               = 1334,
-        ShakeTrigger               = 1520,
-        ToggleOrb                  = 1594,
-        HidePlayer                 = 1612,
-        DBlock                     = 1755,
-        JBlock                     = 1813,
-        CollisionBlock             = 1816,
-        BGEffectOn                 = 1818,
-        SBlock                     = 1829,
-        HBlock                     = 1859,
-        UnlinkedOrangeTeleport     = 2064,
-        ForceBlock                 = 2069,
-        FBlock                     = 2866,
-        GradientTrigger            = 2903,
-        ShaderTrigger              = 2904,
-        ShockWaveTrigger           = 2905,
-        ShockLineTrigger           = 2907,
-        GlitchTrigger              = 2909,
-        ChromaticAberrationTrigger = 2910,
-        ChromaticGlitchTrigger     = 2911,
-        PixelateTrigger            = 2912,
-        LensCircleTrigger          = 2913,
-        RadialBlurTrigger          = 2914,
-        MotionBlurTrigger          = 2915,
-        BulgeTrigger               = 2916,
-        PinchTrigger               = 2917,
-        GrayscaleTrigger           = 2919,
-        SepiaTrigger               = 2920,
-        InvertColorTrigger         = 2921,
-        HueTrigger                 = 2922,
-        EditColorTrigger           = 2923,
-        SplitScreenTrigger         = 2924,
-        AreaTint                   = 3010,
-        ChangeBG                   = 3029,
-        ChangeG                    = 3030,
-        ChangeMG                   = 3031,
-        SpawnParticles             = 3608,
-        StateBlock                 = 3640,
-        ToggleBlock                = 3643,
-        ForceCircle                = 3645
+    struct ObjIDs {
+        i32_entry TallRod                    = 15;
+        i32_entry MediumRod                  = 16;
+        i32_entry ShortRod                   = 17;
+        i32_entry EnableGhostTrail           = 32;
+        i32_entry PortalBack                 = 38;
+        i32_entry Checkpoint                 = 44;
+        i32_entry SlowSpeed                  = 200;
+        i32_entry NormalSpeed                = 201;
+        i32_entry FastSpeed                  = 202;
+        i32_entry FasterSpeed                = 203;
+        i32_entry LinkedOrangeTeleport       = 749;
+        i32_entry FastestSpeed               = 1334;
+        i32_entry ShakeTrigger               = 1520;
+        i32_entry ToggleOrb                  = 1594;
+        i32_entry HidePlayer                 = 1612;
+        i32_entry DBlock                     = 1755;
+        i32_entry JBlock                     = 1813;
+        i32_entry CollisionBlock             = 1816;
+        i32_entry BGEffectOn                 = 1818;
+        i32_entry SBlock                     = 1829;
+        i32_entry HBlock                     = 1859;
+        i32_entry UnlinkedOrangeTeleport     = 2064;
+        i32_entry ForceBlock                 = 2069;
+        i32_entry FBlock                     = 2866;
+        i32_entry GradientTrigger            = 2903;
+        i32_entry ShaderTrigger              = 2904;
+        i32_entry ShockWaveTrigger           = 2905;
+        i32_entry ShockLineTrigger           = 2907;
+        i32_entry GlitchTrigger              = 2909;
+        i32_entry ChromaticAberrationTrigger = 2910;
+        i32_entry ChromaticGlitchTrigger     = 2911;
+        i32_entry PixelateTrigger            = 2912;
+        i32_entry LensCircleTrigger          = 2913;
+        i32_entry RadialBlurTrigger          = 2914;
+        i32_entry MotionBlurTrigger          = 2915;
+        i32_entry BulgeTrigger               = 2916;
+        i32_entry PinchTrigger               = 2917;
+        i32_entry GrayscaleTrigger           = 2919;
+        i32_entry SepiaTrigger               = 2920;
+        i32_entry InvertColorTrigger         = 2921;
+        i32_entry HueTrigger                 = 2922;
+        i32_entry EditColorTrigger           = 2923;
+        i32_entry SplitScreenTrigger         = 2924;
+        i32_entry AreaTint                   = 3010;
+        i32_entry ChangeBG                   = 3029;
+        i32_entry ChangeG                    = 3030;
+        i32_entry ChangeMG                   = 3031;
+        i32_entry SpawnParticles             = 3608;
+        i32_entry StateBlock                 = 3640;
+        i32_entry ToggleBlock                = 3643;
+        i32_entry ForceCircle                = 3645;
     };
 
-    bool isEffectObj(ObjIDs id) { // kinda accurate name
+    bool isEffectObj(i32 id) { // kinda accurate name
         if((id >= ObjIDs::GradientTrigger &&
                id <= ObjIDs::SplitScreenTrigger) ||
             (id >= ObjIDs::TallRod && id <= ObjIDs::ShortRod))
@@ -81,7 +83,7 @@ export namespace fl::helper {
         return Lookup<IDs>::contains(id) || tint;
     };
 
-    bool isSpecialBlock(ObjIDs id) {
+    bool isSpecialBlock(i32 id) {
         static constexpr std::array IDs{
             ObjIDs::DBlock, ObjIDs::JBlock, ObjIDs::SBlock, ObjIDs::HBlock,
             ObjIDs::FBlock, ObjIDs::ForceBlock, ObjIDs::ForceCircle,
@@ -112,7 +114,7 @@ export namespace fl::helper {
             ObjIDs::UnlinkedOrangeTeleport
         };
 
-        return Lookup<IDs>::contains(as<ObjIDs>(obj->m_objectID)) ||
+        return Lookup<IDs>::contains(obj->m_objectID) ||
             Lookup<types>::contains(obj->m_objectType);
     }
 
@@ -124,7 +126,11 @@ export namespace fl::helper {
     }
 
     bool isDecoration(const GameObject* obj) {
-        if(as<ObjIDs>(obj->m_objectID) == ObjIDs::Checkpoint)
+        static constexpr std::array IDs{
+            ObjIDs::Checkpoint, ObjIDs::UnlinkedOrangeTeleport
+        };
+
+        if(Lookup<IDs>::contains(obj->m_objectID))
             return false;
         if(obj->m_isNoTouch || obj->m_objectType == GameObjectType::Decoration)
             return true;
@@ -151,7 +157,7 @@ export namespace fl::helper {
             ObjIDs::ToggleOrb, ObjIDs::UnlinkedOrangeTeleport
         };
 
-        if(Lookup<IDs>::contains(as<ObjIDs>(obj->m_objectID)))
+        if(Lookup<IDs>::contains(obj->m_objectID))
             return true;
 
         static constexpr std::array types{
