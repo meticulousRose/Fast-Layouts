@@ -10,19 +10,15 @@ export Result<GJBaseGameLayer&> getGJBGL();
 static GJBaseGameLayer* ptrGJBGL{};
 class $modify(CachedGJBGL, GJBaseGameLayer) {
     struct Fields {
-        GJBaseGameLayer* self = nullptr;
-        ~Fields() {
-            if(ptrGJBGL == self)
-                ptrGJBGL = nullptr;
-        }
+        ~Fields() { ptrGJBGL = nullptr; }
     };
 
     bool init() {
         if(!GJBaseGameLayer::init())
             return false;
 
-        ptrGJBGL        = this;
-        m_fields->self  = this;
+        m_fields.self();
+        ptrGJBGL = this;
         return true;
     }
 };

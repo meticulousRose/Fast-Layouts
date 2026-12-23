@@ -96,54 +96,53 @@ export {
 
     template <auto Items>
         requires(!Items.empty())
-    struct Lookup {
-        using Elem = std::ranges::range_value_t<decltype(Items)>;
-
-        static constexpr auto rawFirst(const Elem& e) noexcept {
-            if constexpr(PairLike<Elem>)
-                return e.first;
+    class Lookup {
+        static constexpr usize toIdx(auto v) noexcept {
+            if constexpr(std::is_enum_v<decltype(v)>)
+                return as<usize>(asNum(v));
             else
-                return e;
+                return as<usize>(v);
         }
 
-        static constexpr auto rawSecond(const Elem& e) noexcept {
-            if constexpr(PairLike<Elem>)
-                return e.second;
+        static constexpr auto bounds(const auto& item) noexcept {
+            if constexpr(PairLike<decltype(item)>)
+                return std::pair{toIdx(item.first), toIdx(item.second)};
             else
-                return e;
+                return std::pair{toIdx(item), toIdx(item)};
         }
 
-        using ValueType = decltype(rawFirst(std::declval<Elem>()));
-
-        static constexpr usize toIndex(auto val) noexcept {
-            if constexpr(std::is_enum_v<decltype(val)>)
-                return as<usize>(std::to_underlying(val));
-            else
-                return as<usize>(val);
-        }
-
-        static constexpr auto bits = [] {
-            constexpr usize maxIdx = std::ranges::max(Items |
-                std::views::transform(
-                    [](const auto& item) { return toIndex(rawSecond(item)); }));
-
-            std::bitset<maxIdx + 1> result;
-            for(const auto& item : Items) {
-                const usize low  = toIndex(rawFirst(item));
-                const usize high = toIndex(rawSecond(item));
-                for(usize i = low; i <= high; ++i)
-                    result.set(i);
-            }
-            return result;
+        static constexpr usize maxIdx = [] {
+            usize max = 0;
+            for(const auto& item : Items)
+                max = std::max(max, bounds(item).second);
+            return max;
         }();
 
+        static constexpr auto words = [] {
+            std::array<u64, maxIdx / 64 + 1> arr{};
+            for(const auto& item : Items)
+                for(auto [i, hi] = bounds(item); i <= hi; ++i)
+                    arr[i / 64] |= u64{1} << (i % 64);
+            return arr;
+        }();
+
+        using Elem  = std::ranges::range_value_t<decltype(Items)>;
+        using Value = std::remove_cvref_t<typename decltype([] {
+            if constexpr(PairLike<Elem>)
+                return std::type_identity<
+                    decltype(std::declval<Elem>().first)>{};
+            else
+                return std::type_identity<Elem>{};
+        }())::type>;
+
+    public:
         template <typename T>
-            requires(std::is_enum_v<ValueType>
-                    ? std::same_as<T, ValueType>
+            requires(std::is_enum_v<Value>
+                    ? std::same_as<T, Value>
                     : std::integral<T> && !std::same_as<T, bool>)
         static constexpr bool contains(T val) noexcept {
-            const auto idx = toIndex(val);
-            return idx < bits.size() && bits.test(idx);
+            const auto idx = toIdx(val);
+            return idx <= maxIdx && ((words[idx / 64] >> (idx % 64)) & 1) != 0;
         }
     };
 }

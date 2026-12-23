@@ -20,8 +20,15 @@ class $modify(GJBaseGameLayer) {
             unk2);
     }
 
+    struct Fields {
+        ~Fields() { mgr.updateCache(); }
+    };
+
     // clang-format off
     void loadLevelSettings() {
+        mgr.updateCache();
+        m_fields.self();
+
         if(m_levelSettings && mgr.isEnabled()) {
             m_levelSettings->m_backgroundIndex =
                 getModSetting<i64, "level-bg">();

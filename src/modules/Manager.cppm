@@ -10,6 +10,7 @@ export import Cache;
 
 export class Manager {
     bool state{};
+    bool cachedEnabled{};
     std::vector<const Mod*> antiCheat{};
 
 public:
@@ -36,9 +37,12 @@ public:
     }
 
     void setState(const bool in) { state = in; }
-    bool isEnabled() const { // level editor no no
-        const auto spongebob = getGJBGL();
-        return state && spongebob && !spongebob.unwrap().m_isEditor &&
-            !isACActive();
+
+    bool isEnabled() const noexcept { return cachedEnabled; }
+    void updateCache() { // level editor no no
+        const auto squidward = getGJBGL();
+
+        cachedEnabled = state && squidward.isOk() &&
+            !squidward.unwrap().m_isEditor && antiCheat.empty();
     }
 };
