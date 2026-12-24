@@ -1,3 +1,7 @@
+# 1.2.2-beta
+- Fixed force objects double activating
+- Increased performance a little bit
+
 # 1.2.1-beta
 - Fixed some misspellings and stuff
 - Reverted async changes (probably didn't do much anyways)
