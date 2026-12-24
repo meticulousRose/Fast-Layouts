@@ -73,15 +73,16 @@ class $modify(FLGameObject, GameObject) {
             return GameObject::setObjectColor(color);
 
         if(m_objectID == 38)
-            if(const auto parent =
-                    as<FLGameObject*>(fl::helper::getObjectByUniqueID(
-                        &getGJBGL().unwrap(), m_uniqueID - 1));
-                parent->m_isNoTouch) {
-                m_fields->bypassOpacity = true;
-                m_fields->modLock       = true;
-                this->setOpacity(0);
-                m_fields->modLock = false;
-            }
+            if(auto res = fl::helper::getObjectByUniqueID(m_uniqueID - 1))
+                if(const auto& parent = as<FLGameObject&>(res.unwrap());
+                    parent.m_isNoTouch) {
+                    const auto fields = m_fields.self();
+
+                    fields->bypassOpacity = true;
+                    fields->modLock       = true;
+                    this->setOpacity(0);
+                    fields->modLock = false;
+                }
 
         const auto finalColor = fl::helper::shouldKeepColor(this) ||
                 !getModSetting<bool, "color-override">()

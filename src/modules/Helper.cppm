@@ -4,6 +4,7 @@ module;
 
 export module Helper;
 
+import Cache;
 import Utils;
 
 #define i32_entry static constexpr i32
@@ -173,12 +174,13 @@ export namespace fl::helper {
         return !Lookup<types>::contains(obj->m_objectType);
     }
 
-    GameObject* getObjectByUniqueID(
-        const GJBaseGameLayer* gjbgl, i32 uniqueID) {
-        if(!gjbgl || !gjbgl->m_objects || !gjbgl->m_objects->data)
-            return nullptr;
+    Result<GameObject&> getObjectByUniqueID(i32 uniqueID) {
+        GEODE_UNWRAP_INTO(const auto& gjbgl, getGJBGL());
 
-        const auto* arr = gjbgl->m_objects->data;
+        if(!gjbgl.m_objects || !gjbgl.m_objects->data)
+            return Err("m_objects is null");
+
+        const auto* arr = gjbgl.m_objects->data;
         const std::span objects{
             reinterpret_cast<GameObject**>(arr->arr), (arr->num)
         };
@@ -186,9 +188,9 @@ export namespace fl::helper {
         const auto it = std::ranges::lower_bound(
             objects, uniqueID, {}, &GameObject::m_uniqueID);
 
-        if(it != objects.end() && (*it)->m_uniqueID == uniqueID)
-            return *it;
+        if(it != objects.end() && *it && (*it)->m_uniqueID == uniqueID)
+            return Ok(**it);
 
-        return nullptr;
+        return Err("uniqueID {} not found", uniqueID);
     }
 }
